@@ -1,0 +1,5 @@
+---- uptime_seconds Matches (4 in 1 files) ----
+modbus_slave.c (Core\Src) line 26 : static uint32_t uptime_seconds = 0;
+update_runtime_counters in modbus_slave.c (Core\Src) :         uptime_seconds += seconds;
+read_input_registers in modbus_slave.c (Core\Src) :                 registers_out[i] = (uptime_seconds >> 16) & 0xFFFFU;
+read_input_registers in modbus_slave.c (Core\Src) :                 registers_out[i] = uptime_seconds & 0xFFFFU;
