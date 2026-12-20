@@ -35,6 +35,7 @@ uint8_t  rx_byte;
 static uint32_t uid_32bit = 0;
 static uint16_t fw_version = 0x0100; // 1.0.0
 static uint8_t modbus_slave_id = RTU_SERVER_ADDRESS;
+static uint8_t pending_slave_id = 0;
 static uint16_t measured_voltage_x100 = 1;      // 0 -> 0.00 V
 static uint16_t measured_current_x1000 = 2;     // 0 -> 0.000 A
 static uint16_t measured_power_x10 = 3;         // 0 -> 0.0 W
@@ -200,11 +201,44 @@ static nmbs_error handle_read_input_registers(uint16_t address, uint16_t quantit
 //--------------------FC 05 (0x05) Write Single Coil -------------------------------------------------------
 static nmbs_error handle_write_single_coil(uint16_t address, bool value, uint8_t unit_id, void* arg) 
 {
-    if (address > COILS_ADDR_MAX + 1)
+    if (address > COILS_ADDR_MAX)
         return NMBS_EXCEPTION_ILLEGAL_DATA_ADDRESS;
 
-    // Write coils values to our server_coils
-        nmbs_bitfield_write(server_coils, address, value);
+    nmbs_bitfield_write(server_coils, address, value);
+
+    return NMBS_ERROR_NONE;
+}
+
+// FC06 и FC16 используют одни и те же правила записи.
+static nmbs_error write_registers(uint16_t address, uint16_t quantity, const uint16_t* registers)
+{
+    bool reset_energy = false;
+    uint8_t new_id = modbus_slave_id;
+
+    // Сначала проверяем весь запрос, чтобы ошибка в следующем регистре не сбросила энергию.
+    for (uint16_t i = 0; i < quantity; i++)
+    {
+        switch (address + i)
+        {
+            case 0x0000:
+                if (registers[i] != 12345U)
+                    return NMBS_EXCEPTION_ILLEGAL_DATA_VALUE;
+                reset_energy = true;
+                break;
+            case 0x0001:
+                if (registers[i] < 1U || registers[i] > 247U)
+                    return NMBS_EXCEPTION_ILLEGAL_DATA_VALUE;
+                new_id = (uint8_t)registers[i];
+                break;
+            default:
+                return NMBS_EXCEPTION_ILLEGAL_DATA_ADDRESS;
+        }
+    }
+
+    if (reset_energy)
+        energy_counter_wh = 0;
+    if (new_id != modbus_slave_id)
+        pending_slave_id = new_id;
 
     return NMBS_ERROR_NONE;
 }
@@ -214,35 +248,7 @@ static nmbs_error handle_write_single_register(uint16_t address, uint16_t value,
 {
     (void)unit_id;
     (void)arg;
-
-    if (address > REGS_ADDR_MAX + 1)
-        return NMBS_EXCEPTION_ILLEGAL_DATA_ADDRESS;
-
-    // Write registers values to our server_registers
-    //server_registers[address] = value;
-    switch (address) 
-	{
-        case 0x0000:
-            if (value != 12345U) 
-			{
-                return NMBS_EXCEPTION_ILLEGAL_DATA_VALUE;
-            }
-            energy_counter_wh = 0;
-            break;
-        case 0x0001:
-            if (value < 1U || value > 247U) 
-			{
-                return NMBS_EXCEPTION_ILLEGAL_DATA_VALUE;
-            }
-            modbus_slave_id = (uint8_t)value;
-            nmbs_server_create(&nmbs, modbus_slave_id, &platform_conf, &callbacks);
-            break;
-        default:
-            break;
-    }
-
-    return NMBS_ERROR_NONE;
-    
+    return write_registers(address, 1, &value);
 }
 
 //--------------------FC 15 (0x0F) Write Multiple Coils -------------------------------------------------------
@@ -266,37 +272,18 @@ static nmbs_error handle_write_multiple_registers(uint16_t address, uint16_t qua
     (void)unit_id;
     (void)arg;
 
-    if (address + quantity > REGS_ADDR_MAX + 1)
-        return NMBS_EXCEPTION_ILLEGAL_DATA_ADDRESS;
+    return write_registers(address, quantity, registers);
+}
 
-    // Write registers values to our server_registers
-    for (int i = 0; i < quantity; i++)
-    {
-        //server_registers[address + i] = registers[i];
-	    switch (address) 
-		{
-	        case 0x0000:
-	            if (registers[0] != 12345U) 
-				{
-	                return NMBS_EXCEPTION_ILLEGAL_DATA_VALUE;
-	            }
-	            energy_counter_wh = 0;
-	            break;
-	        case 0x0001:
-	            if (registers[0] < 1U || registers[0] > 247U) 
-				{
-	                return NMBS_EXCEPTION_ILLEGAL_DATA_VALUE;
-	            }
-	            modbus_slave_id = (uint8_t)registers[0];
-	            nmbs_server_create(&nmbs, modbus_slave_id, &platform_conf, &callbacks);
-	            break;
-	        default:
-	            break;
-	    }
+static void configure_server(uint8_t slave_id)
+{
+    if (nmbs_server_create(&nmbs, slave_id, &platform_conf, &callbacks) != NMBS_ERROR_NONE)
+        onError();
 
-    }
-
-    return NMBS_ERROR_NONE;
+    // При создании сервера nanoMODBUS сбрасывает оба таймаута.
+    nmbs_set_read_timeout(&nmbs, 10);
+    nmbs_set_byte_timeout(&nmbs, 5);
+    modbus_slave_id = slave_id;
 }
 
 void Modbus_Init(void)
@@ -328,14 +315,7 @@ void Modbus_Init(void)
 	callbacks.write_multiple_coils     = handle_write_multiple_coils;
     callbacks.write_multiple_registers = handle_write_multiple_registers;
     
-    // Create the modbus server
-    nmbs_error err = nmbs_server_create(&nmbs, RTU_SERVER_ADDRESS, &platform_conf, &callbacks);
-    if (err != NMBS_ERROR_NONE) 
-	{
-        onError();
-    }
-    nmbs_set_read_timeout(&nmbs, 10);
-    nmbs_set_byte_timeout(&nmbs, 5);
+    configure_server(RTU_SERVER_ADDRESS);
 }
 
 void Modbus_Process(void) 
@@ -343,6 +323,13 @@ void Modbus_Process(void)
     nmbs_error err;
 	update_runtime_counters();
     err = nmbs_server_poll(&nmbs);
+    // Меняем адрес после обработки кадра: ответ должен уйти со старым адресом.
+    if (err == NMBS_ERROR_NONE && pending_slave_id != 0)
+    {
+        configure_server(pending_slave_id);
+    }
+    pending_slave_id = 0;
+
     // This will probably never happen, since we don't return < 0 in our platform funcs
     if (err == NMBS_ERROR_TRANSPORT)
 	{
