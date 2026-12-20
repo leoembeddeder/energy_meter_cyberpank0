@@ -1,4 +1,5 @@
 #include "modbus.h"
+#include "drt301m.h"
 #include "usart.h"
 /*
    This example application sets up an RTU server and handles modbus requests
@@ -125,6 +126,10 @@ static nmbs_error handle_read_discrete_inputs(uint16_t address, uint16_t quantit
 //--------------------FC 03 (0x03) Read Holding Registers-------------------------------------------------------
 static nmbs_error handle_read_holding_registers(uint16_t address, uint16_t quantity, uint16_t* registers_out, uint8_t unit_id, void* arg) 
 {
+    // Сохраняем служебные регистры стенда 0..2 отдельно от карты DRT-301M.
+    if (address >= DRT_VOLTAGE)
+        return DRT301M_ReadRegisters(address, quantity, registers_out);
+
     if (address + quantity > REGS_ADDR_MAX + 1)
         return NMBS_EXCEPTION_ILLEGAL_DATA_ADDRESS;
 
@@ -279,6 +284,10 @@ static nmbs_error handle_write_multiple_registers(uint16_t address, uint16_t qua
     (void)unit_id;
     (void)arg;
 
+    // По протоколу DRT-301M настройки записываются только через FC16.
+    if (address >= DRT_VOLTAGE)
+        return DRT301M_WriteRegisters(address, quantity, registers);
+
     return write_registers(address, quantity, registers);
 }
 
@@ -301,6 +310,7 @@ void Modbus_Init(void)
     uint32_t uid1 = HAL_GetUIDw1();
     uint32_t uid2 = HAL_GetUIDw2();
     uid_32bit = uid0 ^ uid1 ^ uid2;
+    drt301m.meter_number = uid_32bit;
     last_reset_cause = get_reset_cause_code();
     last_uptime_ms = HAL_GetTick();
 	

@@ -8,7 +8,7 @@
 #define RX_BUFFER_SIZE 256
 // Define number of coils and registers for the server
 #define COILS_ADDR_MAX 32
-#define REGS_ADDR_MAX 16
+#define REGS_ADDR_MAX 2  // Только служебные регистры стенда, не карта DRT-301M.
 
 // Define number of discrete inputs and input registers for the server
 #define DISCRETE_INPUTS_ADDR_MAX 32

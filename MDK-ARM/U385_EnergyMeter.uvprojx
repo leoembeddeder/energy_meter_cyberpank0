@@ -555,6 +555,11 @@
               <FilePath>..\modbus\modbus.c</FilePath>
             </File>
             <File>
+              <FileName>drt301m.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\modbus\drt301m.c</FilePath>
+            </File>
+            <File>
               <FileName>nanomodbus.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\modbus\nanomodbus.c</FilePath>
