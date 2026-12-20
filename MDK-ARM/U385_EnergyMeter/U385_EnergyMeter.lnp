@@ -29,6 +29,7 @@
 "u385_energymeter\stm32u3xx_ll_usb.o"
 "u385_energymeter\system_stm32u3xx.o"
 "u385_energymeter\modbus.o"
+"u385_energymeter\drt301m.o"
 "u385_energymeter\nanomodbus.o"
 "u385_energymeter\uart_ring.o"
 --library_type=microlib --strict --scatter "U385_EnergyMeter\U385_EnergyMeter.sct"

@@ -1,6 +1,7 @@
 u385_energymeter/modbus.o: ..\modbus\modbus.c ..\modbus\modbus.h \
-  ..\modbus\uart_ring.h ..\modbus\nanomodbus.h ..\Core\Inc\usart.h \
-  ..\Core\Inc\main.h ..\Drivers\STM32U3xx_HAL_Driver\Inc\stm32u3xx_hal.h \
+  ..\modbus\uart_ring.h ..\modbus\nanomodbus.h ..\modbus\drt301m.h \
+  ..\Core\Inc\usart.h ..\Core\Inc\main.h \
+  ..\Drivers\STM32U3xx_HAL_Driver\Inc\stm32u3xx_hal.h \
   ..\Core\Inc\stm32u3xx_hal_conf.h \
   ..\Drivers\STM32U3xx_HAL_Driver\Inc\stm32u3xx_hal_rcc.h \
   ..\Drivers\STM32U3xx_HAL_Driver\Inc\stm32u3xx_hal_def.h \
