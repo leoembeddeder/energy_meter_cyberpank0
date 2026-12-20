@@ -400,6 +400,11 @@
               <FilePath>../Core/Src/main.c</FilePath>
             </File>
             <File>
+              <FileName>meter_rtc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Core/Src/meter_rtc.c</FilePath>
+            </File>
+            <File>
               <FileName>gpio.c</FileName>
               <FileType>1</FileType>
               <FilePath>../Core/Src/gpio.c</FilePath>
