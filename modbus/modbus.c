@@ -90,35 +90,36 @@ static uint16_t get_reset_cause_code(void)
     return 1;
 }
 
-//--------------------FC 01 (0x01) Read Coils-------------------------------------------------------
-static nmbs_error handle_read_coils(uint16_t address, uint16_t quantity, nmbs_bitfield coils_out, uint8_t unit_id, void* arg) 
+// FC01 и FC02 читают разные массивы, но первый запрошенный бит всегда идёт в бит 0 ответа.
+static nmbs_error read_bits(uint16_t address, uint16_t quantity, const nmbs_bitfield source,
+                            uint16_t max_address, nmbs_bitfield out)
 {
-    if (address + quantity > COILS_ADDR_MAX + 1)
+    if (address + quantity > max_address + 1)
         return NMBS_EXCEPTION_ILLEGAL_DATA_ADDRESS;
 
-    // Read our coils values into coils_out
-    for (int i = 0; i < quantity; i++) {
-        bool value = nmbs_bitfield_read(server_coils, address + i);
-        nmbs_bitfield_write(coils_out, i, value);
+    for (uint16_t i = 0; i < quantity; i++)
+    {
+        bool value = nmbs_bitfield_read(source, address + i);
+        nmbs_bitfield_write(out, i, value);
     }
 
     return NMBS_ERROR_NONE;
 }
 
-//--------------------FC 02 (0x02) Read Discrete Inputs-------------------------------------------------------
-static nmbs_error handle_read_discrete_inputs(uint16_t address, uint16_t quantity, nmbs_bitfield inputs_out, uint8_t unit_id, void* arg) 
+//--------------------FC 01 (0x01) Read Coils-------------------------------------------------------
+static nmbs_error handle_read_coils(uint16_t address, uint16_t quantity, nmbs_bitfield coils_out, uint8_t unit_id, void* arg)
 {
-    if (address + quantity > DISCRETE_INPUTS_ADDR_MAX + 1)
-        return NMBS_EXCEPTION_ILLEGAL_DATA_ADDRESS;
+    (void)unit_id;
+    (void)arg;
+    return read_bits(address, quantity, server_coils, COILS_ADDR_MAX, coils_out);
+}
 
-    // Read our discrete input values into inputs_out
-    for (int i = 0; i < quantity; i++) 
-	{
-        bool value = nmbs_bitfield_read(server_discrete_inputs, address + i);
-        nmbs_bitfield_write(inputs_out, i, value);
-    }
-
-    return NMBS_ERROR_NONE;
+//--------------------FC 02 (0x02) Read Discrete Inputs-------------------------------------------------------
+static nmbs_error handle_read_discrete_inputs(uint16_t address, uint16_t quantity, nmbs_bitfield inputs_out, uint8_t unit_id, void* arg)
+{
+    (void)unit_id;
+    (void)arg;
+    return read_bits(address, quantity, server_discrete_inputs, DISCRETE_INPUTS_ADDR_MAX, inputs_out);
 }
 
 //--------------------FC 03 (0x03) Read Holding Registers-------------------------------------------------------
@@ -198,15 +199,28 @@ static nmbs_error handle_read_input_registers(uint16_t address, uint16_t quantit
     return NMBS_ERROR_NONE;
 }
 
-//--------------------FC 05 (0x05) Write Single Coil -------------------------------------------------------
-static nmbs_error handle_write_single_coil(uint16_t address, bool value, uint8_t unit_id, void* arg) 
+// FC05 и FC15 проверяют весь диапазон до записи первого бита.
+static nmbs_error write_coils(uint16_t address, uint16_t quantity, const uint8_t* coils)
 {
-    if (address > COILS_ADDR_MAX)
+    if (address + quantity > COILS_ADDR_MAX + 1)
         return NMBS_EXCEPTION_ILLEGAL_DATA_ADDRESS;
 
-    nmbs_bitfield_write(server_coils, address, value);
+    for (uint16_t i = 0; i < quantity; i++)
+    {
+        bool value = nmbs_bitfield_read(coils, i);
+        nmbs_bitfield_write(server_coils, address + i, value);
+    }
 
     return NMBS_ERROR_NONE;
+}
+
+//--------------------FC 05 (0x05) Write Single Coil -------------------------------------------------------
+static nmbs_error handle_write_single_coil(uint16_t address, bool value, uint8_t unit_id, void* arg)
+{
+    (void)unit_id;
+    (void)arg;
+    uint8_t coil = (uint8_t)value;
+    return write_coils(address, 1, &coil);
 }
 
 // FC06 и FC16 используют одни и те же правила записи.
@@ -252,18 +266,11 @@ static nmbs_error handle_write_single_register(uint16_t address, uint16_t value,
 }
 
 //--------------------FC 15 (0x0F) Write Multiple Coils -------------------------------------------------------
-static nmbs_error handle_write_multiple_coils(uint16_t address, uint16_t quantity, const nmbs_bitfield coils, uint8_t unit_id, void* arg) 
+static nmbs_error handle_write_multiple_coils(uint16_t address, uint16_t quantity, const nmbs_bitfield coils, uint8_t unit_id, void* arg)
 {
-    if (address + quantity > COILS_ADDR_MAX + 1)
-        return NMBS_EXCEPTION_ILLEGAL_DATA_ADDRESS;
-
-    // Write coils values to our server_coils
-    for (int i = 0; i < quantity; i++) 
-	{
-        nmbs_bitfield_write(server_coils, address + i, nmbs_bitfield_read(coils, i));
-    }
-
-    return NMBS_ERROR_NONE;
+    (void)unit_id;
+    (void)arg;
+    return write_coils(address, quantity, coils);
 }
 
 //--------------------FC 16 (0x10) Write Multiple Registers -------------------------------------------------------
