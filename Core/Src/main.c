@@ -18,15 +18,13 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
-#include "crc.h"
 #include "usart.h"
 #include "usb.h"
 #include "gpio.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include <string.h>
-#include "modbus_slave.h"
+#include "modbus.h"
 
 /* USER CODE END Includes */
 
@@ -42,9 +40,6 @@
 
 /* Private macro -------------------------------------------------------------*/
 /* USER CODE BEGIN PM */
-
-
-
 
 /* USER CODE END PM */
 
@@ -94,10 +89,8 @@ int main(void)
 
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
-  MX_LPUART1_UART_Init();
   MX_USART1_UART_Init();
   MX_USB_PCD_Init();
-  MX_CRC_Init();
   /* USER CODE BEGIN 2 */
   Modbus_Init();
 
@@ -107,8 +100,7 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-		
-	Modbus_Process();
+  	Modbus_Process();
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
