@@ -1,4 +1,5 @@
 #include "drt301m.h"
+#include "meter_rtc.h"
 #include <string.h>
 
 // Стендовый снимок Response.log. В журнале частота дублирует напряжение L3.
@@ -26,7 +27,6 @@ DRT301M_Data drt301m = {
             T1_ONLY(42600), T1_ONLY(34700), T1_ONLY(28600), T1_ONLY(36000)
         }
     },
-    .clock = {53, 32, 3, 6, 24, 5, 14, 20},
     .intervals = {15, 1, 60, 0},
     .tariff = {1,0,0, 1,0,0, 1,0,0, 1,0,0, 1,0,0,
                1,0,0, 1,0,0, 1,0,0, 1,0,0, 1,0,0}
@@ -119,8 +119,19 @@ static bool read_register(uint16_t address, uint16_t* out)
     return false;
 }
 
+static bool valid_clock(const uint8_t* clock);
+
 nmbs_error DRT301M_ReadRegisters(uint16_t address, uint16_t quantity, uint16_t* out)
 {
+    // Один снимок на весь FC03, в том числе при чтении части блока F000.
+    if (address >= DRT_CLOCK && address < DRT_CLOCK + 4U)
+    {
+        if (address + quantity > DRT_CLOCK + 4U)
+            return NMBS_EXCEPTION_ILLEGAL_DATA_ADDRESS;
+        if (!MeterRTC_Read(drt301m.clock) || !valid_clock(drt301m.clock))
+            return NMBS_EXCEPTION_SERVER_DEVICE_FAILURE;
+    }
+
     for (uint16_t i = 0; i < quantity; i++)
     {
         if (!read_register((uint16_t)(address + i), &out[i]))
@@ -137,10 +148,18 @@ static bool valid_clock(const uint8_t* clock)
         month < 1 || month > 12 || clock[7] != 20)
         return false;
 
-    unsigned limit = days[month - 1];
-    if (month == 2 && clock[6] % 4 == 0)
-        limit++;
-    return clock[4] >= 1 && clock[4] <= limit;
+    unsigned year = clock[6];
+    bool leap = year % 4U == 0U; // Диапазон календаря ограничен 2000–2099.
+    if (clock[4] < 1 || clock[4] > days[month - 1] + (month == 2 && leap))
+        return false;
+
+    // STM32 меняет день недели независимо от даты. 01.01.2000 — суббота (6).
+    unsigned elapsed = year * 365U + (year + 3U) / 4U + clock[4] - 1U;
+    for (unsigned i = 1; i < month; i++)
+        elapsed += days[i - 1];
+    if (month > 2 && leap)
+        elapsed++;
+    return (6U + elapsed) % 7U == clock[3];
 }
 
 static nmbs_error write_bcd(const BcdBlock* block, const uint16_t* values)
@@ -156,8 +175,13 @@ static nmbs_error write_bcd(const BcdBlock* block, const uint16_t* values)
         fields[i] = (uint8_t)((byte >> 4) * 10U + (byte & 15U));
     }
 
-    if (block->address == DRT_CLOCK && !valid_clock(fields))
-        return NMBS_EXCEPTION_ILLEGAL_DATA_VALUE;
+    if (block->address == DRT_CLOCK)
+    {
+        if (!valid_clock(fields))
+            return NMBS_EXCEPTION_ILLEGAL_DATA_VALUE;
+        if (!MeterRTC_Set(fields))
+            return NMBS_EXCEPTION_SERVER_DEVICE_FAILURE;
+    }
     if (block->address == DRT_TARIFF)
     {
         for (unsigned i = 0; i < block->bytes; i += 3)
