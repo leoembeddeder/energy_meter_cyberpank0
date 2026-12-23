@@ -1,6 +1,9 @@
+#include "meter_config.h"
 #include "drt301m.h"
 #include "meter_rtc.h"
 #include <string.h>
+
+#if METER_MODEL == METER_DRT301M
 
 // Стендовый снимок Response.log. В журнале частота дублирует напряжение L3.
 // Все ненулевые показания архива относятся к первому тарифу.
@@ -216,3 +219,5 @@ nmbs_error DRT301M_WriteRegisters(uint16_t address, uint16_t quantity, const uin
     }
     return NMBS_EXCEPTION_ILLEGAL_DATA_ADDRESS;
 }
+
+#endif

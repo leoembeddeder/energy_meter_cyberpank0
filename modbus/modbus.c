@@ -1,11 +1,14 @@
 #include "modbus.h"
+#if METER_MODEL == METER_DRT301M
 #include "drt301m.h"
+#else
+#include "sdm120.h"
+#endif
 #include "usart.h"
 /*
    This example application sets up an RTU server and handles modbus requests
 
-   While the nanoModbus stack is compatible with all function codes, this server 
-   implementation specifically supports the following function codes:
+   SDM120: FC03, FC04, FC16. DRT-301M and legacy bench functions:
    
    FC 01 (0x01) Read Coils
    FC 02 (0x02) Read Discrete Inputs
@@ -20,12 +23,14 @@
 static nmbs_platform_conf platform_conf;
 static nmbs_callbacks callbacks;
 static nmbs_t nmbs;
+#if METER_MODEL == METER_DRT301M
 // A single nmbs_bitfield variable can keep 2000 coils
 nmbs_bitfield server_coils = {0};
 uint16_t server_registers[REGS_ADDR_MAX + 1] = {0};
 // Read-only data: discrete inputs and input registers
 nmbs_bitfield server_discrete_inputs = {0};
 uint16_t server_input_registers[INPUT_REGS_ADDR_MAX + 1] = {0};
+#endif
 
 // Circular buffer for UART RX
 static uint8_t rx_buffer[RX_BUFFER_SIZE];
@@ -34,9 +39,10 @@ static volatile uint16_t rx_tail = 0;
 uint8_t  rx_byte;
 
 static uint32_t uid_32bit = 0;
-static uint16_t fw_version = 0x0100; // 1.0.0
 static uint8_t modbus_slave_id = RTU_SERVER_ADDRESS;
 static uint8_t pending_slave_id = 0;
+#if METER_MODEL == METER_DRT301M
+static uint16_t fw_version = 0x0100; // 1.0.0
 static uint16_t measured_voltage_x100 = 1;      // 0 -> 0.00 V
 static uint16_t measured_current_x1000 = 2;     // 0 -> 0.000 A
 static uint16_t measured_power_x10 = 3;         // 0 -> 0.0 W
@@ -44,6 +50,7 @@ static uint32_t energy_counter_wh = 4;
 static uint32_t uptime_seconds = 0;
 static uint32_t last_uptime_ms = 0;
 static uint16_t last_reset_cause = 2;
+#endif
 
 int32_t read_serial(uint8_t* buf, uint16_t count, int32_t byte_timeout_ms, void* arg);
 int32_t write_serial(const uint8_t* buf, uint16_t count, int32_t byte_timeout_ms, void* arg);
@@ -54,6 +61,7 @@ void onError(void)
     while(1);
 }
 
+#if METER_MODEL == METER_DRT301M
 static void update_runtime_counters(void) 
 {
     uint32_t now_ms = HAL_GetTick();
@@ -291,6 +299,34 @@ static nmbs_error handle_write_multiple_registers(uint16_t address, uint16_t qua
     return write_registers(address, quantity, registers);
 }
 
+#else
+// У SDM120 собственная карта с адреса 0, без служебных регистров стенда.
+static nmbs_error handle_read_holding_registers(uint16_t address, uint16_t quantity, uint16_t* out,
+                                              uint8_t unit_id, void* arg)
+{
+    (void)unit_id;
+    (void)arg;
+    return SDM120_ReadHolding(address, quantity, out, modbus_slave_id, uid_32bit);
+}
+
+static nmbs_error handle_read_input_registers(uint16_t address, uint16_t quantity, uint16_t* out,
+                                            uint8_t unit_id, void* arg)
+{
+    (void)unit_id;
+    (void)arg;
+    return SDM120_ReadInputs(address, quantity, out);
+}
+
+static nmbs_error handle_write_multiple_registers(uint16_t address, uint16_t quantity,
+                                                 const uint16_t* values, uint8_t unit_id, void* arg)
+{
+    (void)arg;
+    if (unit_id == 0)
+        return NMBS_ERROR_NONE;
+    return SDM120_WriteHolding(address, quantity, values, &pending_slave_id);
+}
+#endif
+
 static void configure_server(uint8_t slave_id)
 {
     if (nmbs_server_create(&nmbs, slave_id, &platform_conf, &callbacks) != NMBS_ERROR_NONE)
@@ -310,9 +346,11 @@ void Modbus_Init(void)
     uint32_t uid1 = HAL_GetUIDw1();
     uint32_t uid2 = HAL_GetUIDw2();
     uid_32bit = uid0 ^ uid1 ^ uid2;
+#if METER_MODEL == METER_DRT301M
     drt301m.meter_number = uid_32bit;
     last_reset_cause = get_reset_cause_code();
     last_uptime_ms = HAL_GetTick();
+#endif
 	
     // Initialize nanoMODBUS platform conf
     nmbs_platform_conf_create(&platform_conf);
@@ -323,13 +361,15 @@ void Modbus_Init(void)
 	
     // Initialize nanoMODBUS callbacks
     nmbs_callbacks_create(&callbacks);
+#if METER_MODEL == METER_DRT301M
     callbacks.read_coils               = handle_read_coils;
     callbacks.read_discrete_inputs     = handle_read_discrete_inputs;
+    callbacks.write_single_coil        = handle_write_single_coil;
+    callbacks.write_single_register    = handle_write_single_register;
+    callbacks.write_multiple_coils     = handle_write_multiple_coils;
+#endif
     callbacks.read_holding_registers   = handle_read_holding_registers;
     callbacks.read_input_registers     = handle_read_input_registers;
-    callbacks.write_single_coil        = handle_write_single_coil;
-	callbacks.write_single_register    = handle_write_single_register;
-	callbacks.write_multiple_coils     = handle_write_multiple_coils;
     callbacks.write_multiple_registers = handle_write_multiple_registers;
     
     configure_server(RTU_SERVER_ADDRESS);
@@ -338,7 +378,9 @@ void Modbus_Init(void)
 void Modbus_Process(void) 
 { 
     nmbs_error err;
-	update_runtime_counters();
+#if METER_MODEL == METER_DRT301M
+    update_runtime_counters();
+#endif
     err = nmbs_server_poll(&nmbs);
     // Меняем адрес после обработки кадра: ответ должен уйти со старым адресом.
     if (err == NMBS_ERROR_NONE && pending_slave_id != 0)
@@ -400,4 +442,3 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 	    HAL_UART_Receive_IT(&huart1, &rx_byte, 1);  // recieve again
     }
 }
-

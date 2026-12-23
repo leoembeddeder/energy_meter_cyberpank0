@@ -1,5 +1,8 @@
+#include "meter_config.h"
 #include "meter_rtc.h"
 #include "main.h"
+
+#if METER_MODEL == METER_DRT301M
 
 // INITS не отличает 2000 год от сброшенного календаря. Метка живёт вместе с RTC.
 #define CALENDAR_MARK 0x44525431U
@@ -130,3 +133,5 @@ bool MeterRTC_Set(const uint8_t fields[8])
     HAL_PWR_DisableBkUpAccess();
     return ok;
 }
+
+#endif
