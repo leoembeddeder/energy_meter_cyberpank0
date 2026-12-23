@@ -25,7 +25,10 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "modbus.h"
+#include "meter_config.h"
+#if METER_MODEL == METER_DRT301M
 #include "meter_rtc.h"
+#endif
 
 /* USER CODE END Includes */
 
@@ -93,7 +96,9 @@ int main(void)
   MX_USART1_UART_Init();
   MX_USB_PCD_Init();
   /* USER CODE BEGIN 2 */
+#if METER_MODEL == METER_DRT301M
   MeterRTC_Init();
+#endif
   Modbus_Init();
 
   /* USER CODE END 2 */
