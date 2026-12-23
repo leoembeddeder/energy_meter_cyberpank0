@@ -23,6 +23,12 @@
 static nmbs_platform_conf platform_conf;
 static nmbs_callbacks callbacks;
 static nmbs_t nmbs;
+
+// usart recieve circular buffer
+static volatile circular_buffer modbus_usart_rx_cb;
+uint8_t  rx_byte;
+
+//---------------------------------------------------------------------------
 #if METER_MODEL == METER_DRT301M
 // A single nmbs_bitfield variable can keep 2000 coils
 nmbs_bitfield server_coils = {0};
@@ -32,12 +38,8 @@ nmbs_bitfield server_discrete_inputs = {0};
 uint16_t server_input_registers[INPUT_REGS_ADDR_MAX + 1] = {0};
 #endif
 
-// Circular buffer for UART RX
-static uint8_t rx_buffer[RX_BUFFER_SIZE];
-static volatile uint16_t rx_head = 0;
-static volatile uint16_t rx_tail = 0;
-uint8_t  rx_byte;
-
+//---------------------------------------------------------------------------
+// measured sensor data variable
 static uint32_t uid_32bit = 0;
 static uint8_t modbus_slave_id = RTU_SERVER_ADDRESS;
 static uint8_t pending_slave_id = 0;
@@ -52,6 +54,7 @@ static uint32_t last_uptime_ms = 0;
 static uint16_t last_reset_cause = 2;
 #endif
 
+//---------------------------------------------------------------------------
 int32_t read_serial(uint8_t* buf, uint16_t count, int32_t byte_timeout_ms, void* arg);
 int32_t write_serial(const uint8_t* buf, uint16_t count, int32_t byte_timeout_ms, void* arg);
 //---------------------------------------------------------------------------
@@ -401,29 +404,36 @@ void Modbus_Process(void)
 int32_t read_serial(uint8_t* buf, uint16_t count, int32_t byte_timeout_ms, void* arg)
 {
     (void)arg;
-    uint16_t n = 0;
-    uint32_t t0 = HAL_GetTick();
-    while (n < count) 
-	{
-        if (rx_head != rx_tail) 
-		{
-            buf[n++] = rx_buffer[rx_tail];
-            rx_tail = (uint16_t)((rx_tail + 1u) % RX_BUFFER_SIZE);
-            t0 = HAL_GetTick();
-        } 
-		else if (byte_timeout_ms >= 0 && (HAL_GetTick() - t0) > (uint32_t)byte_timeout_ms) 
-		{
-            break;
+    const uint32_t start_tick = HAL_GetTick();
+    uint16_t  i = 0;
+    while (i < count)
+    {
+        if (!cb_is_empty(&modbus_usart_rx_cb))
+        {
+            // Ensure atomic access to modbus_usart_rx_cb
+            __disable_irq();
+            buf[i] = cb_consume(&modbus_usart_rx_cb);
+            __enable_irq();
+            i++;
         }
-    }
-    return n;  
+        else
+        {
+            // Abort in case of timeout
+            const uint32_t this_tick = HAL_GetTick();
+            const int32_t elapsed_ms = this_tick - start_tick;
+            if (elapsed_ms > byte_timeout_ms && byte_timeout_ms >= 0)
+            {
+                break;
+            }
+        }
+    };
+    return i == count ? count : 0;
 }
 
 int32_t write_serial(const uint8_t* buf, uint16_t count, int32_t byte_timeout_ms, void* arg)
 {
 	(void)arg; 
     HAL_StatusTypeDef status = HAL_UART_Transmit(&huart1, (uint8_t*)buf, count, byte_timeout_ms > 0 ? byte_timeout_ms * count : HAL_MAX_DELAY);
-	rx_tail = rx_head; /* throw away echo if RE doesn't turn off during transmission */
     return (status == HAL_OK) ? (int32_t)count : 0;
 }//---------------------------------------------------------------------------
 
@@ -433,12 +443,7 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 {
     if (huart->Instance == USART1) 
     {
-        uint16_t next_head = (rx_head + 1) % RX_BUFFER_SIZE;
-        if (next_head != rx_tail) 
-		{
-            rx_buffer[rx_head] = rx_byte;
-            rx_head = next_head;
-        }
+        cb_produce(&modbus_usart_rx_cb, rx_byte);
 	    HAL_UART_Receive_IT(&huart1, &rx_byte, 1);  // recieve again
     }
 }

@@ -6,7 +6,6 @@
 #include "uart_ring.h"
 #include "nanomodbus.h"
 
-#define RX_BUFFER_SIZE 256
 #define RTU_SERVER_ADDRESS 1
 
 #if METER_MODEL == METER_DRT301M

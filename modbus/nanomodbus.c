@@ -32,7 +32,7 @@
 
 #define NMBS_UNUSED_PARAM(x) ((x) = (x))
 
-//#define NMBS_DEBUG
+#define NMBS_DEBUG
 
 #ifdef NMBS_DEBUG
 #include <stdio.h>

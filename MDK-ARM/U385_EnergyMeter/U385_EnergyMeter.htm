@@ -3,11 +3,11 @@
 <title>Static Call Graph - [U385_EnergyMeter\U385_EnergyMeter.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image U385_EnergyMeter\U385_EnergyMeter.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 6240002: Last Updated: Mon Dec 21 05:01:22 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 6240002: Last Updated: Wed Dec 23 18:42:42 2026
 <BR><P>
-<H3>Maximum Stack Usage =        752 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
+<H3>Maximum Stack Usage =        792 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
-main &rArr; Modbus_Process &rArr; nmbs_server_poll &rArr; handle_read_registers &rArr; recv_read_registers_res &rArr; recv_res_header &rArr; recv_msg_header
+main &rArr; Modbus_Process &rArr; nmbs_server_poll &rArr; handle_read_registers &rArr; recv_read_registers_res &rArr; recv_res_header &rArr; recv_msg_footer &rArr; putchar &rArr; fputc &rArr; HAL_UART_Transmit
 <P>
 <H3>
 Mutually Recursive functions
@@ -140,6 +140,7 @@ Function Pointers
  <LI><a href="#[b]">WWDG_IRQHandler</a> from startup_stm32u385xx.o(.text) referenced from startup_stm32u385xx.o(RESET)
  <LI><a href="#[6d]">__main</a> from entry.o(.ARM.Collect$$$$00000000) referenced from startup_stm32u385xx.o(.text)
  <LI><a href="#[7e]">flush</a> from nanomodbus.o(.text.flush) referenced 2 times from nanomodbus.o(.text.nmbs_platform_conf_create)
+ <LI><a href="#[7f]">fputc</a> from usart.o(.text.fputc) referenced from printf1.o(i.__0printf$1)
  <LI><a href="#[71]">handle_read_coils</a> from modbus.o(.text.handle_read_coils) referenced 2 times from modbus.o(.text.Modbus_Init)
  <LI><a href="#[72]">handle_read_discrete_inputs</a> from modbus.o(.text.handle_read_discrete_inputs) referenced 2 times from modbus.o(.text.Modbus_Init)
  <LI><a href="#[73]">handle_read_holding_registers</a> from modbus.o(.text.handle_read_holding_registers) referenced 2 times from modbus.o(.text.Modbus_Init)
@@ -160,25 +161,25 @@ Global Symbols
 <P><STRONG><a name="[6d]"></a>__main</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry.o(.ARM.Collect$$$$00000000))
 <BR>[Address Reference Count : 1]<UL><LI> startup_stm32u385xx.o(.text)
 </UL>
-<P><STRONG><a name="[e8]"></a>_main_stk</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry2.o(.ARM.Collect$$$$00000001))
+<P><STRONG><a name="[f8]"></a>_main_stk</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry2.o(.ARM.Collect$$$$00000001))
 
-<P><STRONG><a name="[7f]"></a>_main_scatterload</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry5.o(.ARM.Collect$$$$00000004))
-<BR><BR>[Calls]<UL><LI><a href="#[80]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__scatterload
+<P><STRONG><a name="[80]"></a>_main_scatterload</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry5.o(.ARM.Collect$$$$00000004))
+<BR><BR>[Calls]<UL><LI><a href="#[81]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__scatterload
 </UL>
 
-<P><STRONG><a name="[87]"></a>__main_after_scatterload</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry5.o(.ARM.Collect$$$$00000004))
-<BR><BR>[Called By]<UL><LI><a href="#[80]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__scatterload
+<P><STRONG><a name="[88]"></a>__main_after_scatterload</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry5.o(.ARM.Collect$$$$00000004))
+<BR><BR>[Called By]<UL><LI><a href="#[81]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__scatterload
 </UL>
 
-<P><STRONG><a name="[e9]"></a>_main_clock</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry7b.o(.ARM.Collect$$$$00000008))
+<P><STRONG><a name="[f9]"></a>_main_clock</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry7b.o(.ARM.Collect$$$$00000008))
 
-<P><STRONG><a name="[ea]"></a>_main_cpp_init</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry8b.o(.ARM.Collect$$$$0000000A))
+<P><STRONG><a name="[fa]"></a>_main_cpp_init</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry8b.o(.ARM.Collect$$$$0000000A))
 
-<P><STRONG><a name="[eb]"></a>_main_init</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry9a.o(.ARM.Collect$$$$0000000B))
+<P><STRONG><a name="[fb]"></a>_main_init</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry9a.o(.ARM.Collect$$$$0000000B))
 
-<P><STRONG><a name="[ec]"></a>__rt_final_cpp</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry10a.o(.ARM.Collect$$$$0000000D))
+<P><STRONG><a name="[fc]"></a>__rt_final_cpp</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry10a.o(.ARM.Collect$$$$0000000D))
 
-<P><STRONG><a name="[ed]"></a>__rt_final_exit</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry11a.o(.ARM.Collect$$$$0000000F))
+<P><STRONG><a name="[fd]"></a>__rt_final_exit</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, entry11a.o(.ARM.Collect$$$$0000000F))
 
 <P><STRONG><a name="[0]"></a>Reset_Handler</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, startup_stm32u385xx.o(.text))
 <BR>[Address Reference Count : 1]<UL><LI> startup_stm32u385xx.o(RESET)
@@ -479,91 +480,97 @@ Global Symbols
 <P><STRONG><a name="[b]"></a>WWDG_IRQHandler</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, startup_stm32u385xx.o(.text))
 <BR>[Address Reference Count : 1]<UL><LI> startup_stm32u385xx.o(RESET)
 </UL>
-<P><STRONG><a name="[81]"></a>__aeabi_uldivmod</STRONG> (Thumb, 98 bytes, Stack size 40 bytes, uldiv.o(.text))
+<P><STRONG><a name="[82]"></a>__aeabi_uldivmod</STRONG> (Thumb, 98 bytes, Stack size 40 bytes, uldiv.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 40<LI>Call Chain = __aeabi_uldivmod
 </UL>
-<BR>[Calls]<UL><LI><a href="#[82]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_llsr
-<LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_llsl
+<BR>[Calls]<UL><LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_llsr
+<LI><a href="#[84]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_llsl
 </UL>
-<BR>[Called By]<UL><LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_SetConfig
-</UL>
-
-<P><STRONG><a name="[89]"></a>__aeabi_memcpy</STRONG> (Thumb, 36 bytes, Stack size 0 bytes, memcpya.o(.text))
-<BR><BR>[Called By]<UL><LI><a href="#[e0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_read_device_identification_res
-<LI><a href="#[d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_read_file_record_res
-<LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
-<LI><a href="#[88]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DRT301M_WriteRegisters
+<BR>[Called By]<UL><LI><a href="#[b5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_SetConfig
 </UL>
 
-<P><STRONG><a name="[ee]"></a>__aeabi_memcpy4</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memcpya.o(.text), UNUSED)
-
-<P><STRONG><a name="[ef]"></a>__aeabi_memcpy8</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memcpya.o(.text), UNUSED)
-
-<P><STRONG><a name="[85]"></a>__aeabi_memset</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, memseta.o(.text))
-<BR><BR>[Called By]<UL><LI><a href="#[86]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_memset$wrapper
-<LI><a href="#[84]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr
+<P><STRONG><a name="[8d]"></a>__aeabi_memcpy</STRONG> (Thumb, 36 bytes, Stack size 0 bytes, memcpya.o(.text))
+<BR><BR>[Called By]<UL><LI><a href="#[eb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_read_device_identification_res
+<LI><a href="#[e1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_read_file_record_res
+<LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
+<LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DRT301M_WriteRegisters
 </UL>
 
-<P><STRONG><a name="[f0]"></a>__aeabi_memset4</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memseta.o(.text), UNUSED)
+<P><STRONG><a name="[fe]"></a>__aeabi_memcpy4</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memcpya.o(.text), UNUSED)
 
-<P><STRONG><a name="[f1]"></a>__aeabi_memset8</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memseta.o(.text), UNUSED)
+<P><STRONG><a name="[ff]"></a>__aeabi_memcpy8</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memcpya.o(.text), UNUSED)
 
-<P><STRONG><a name="[84]"></a>__aeabi_memclr</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, memseta.o(.text))
-<BR><BR>[Calls]<UL><LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memset
-</UL>
-<BR>[Called By]<UL><LI><a href="#[d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_file_record
-</UL>
-
-<P><STRONG><a name="[9a]"></a>__aeabi_memclr4</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memseta.o(.text))
-<BR><BR>[Called By]<UL><LI><a href="#[96]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_PCD_MspInit
-<LI><a href="#[af]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_MspInit
-<LI><a href="#[ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SystemClock_Config
-<LI><a href="#[d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_registers
-<LI><a href="#[cf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_discrete
-<LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
-<LI><a href="#[c4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_create
-<LI><a href="#[c3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_callbacks_create
+<P><STRONG><a name="[86]"></a>__aeabi_memset</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, memseta.o(.text))
+<BR><BR>[Called By]<UL><LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_memset$wrapper
+<LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr
 </UL>
 
-<P><STRONG><a name="[f2]"></a>__aeabi_memclr8</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memseta.o(.text), UNUSED)
+<P><STRONG><a name="[100]"></a>__aeabi_memset4</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memseta.o(.text), UNUSED)
 
-<P><STRONG><a name="[86]"></a>_memset$wrapper</STRONG> (Thumb, 18 bytes, Stack size 8 bytes, memseta.o(.text), UNUSED)
-<BR><BR>[Calls]<UL><LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memset
+<P><STRONG><a name="[101]"></a>__aeabi_memset8</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memseta.o(.text), UNUSED)
+
+<P><STRONG><a name="[85]"></a>__aeabi_memclr</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, memseta.o(.text))
+<BR><BR>[Calls]<UL><LI><a href="#[86]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memset
+</UL>
+<BR>[Called By]<UL><LI><a href="#[e0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_file_record
 </UL>
 
-<P><STRONG><a name="[e1]"></a>strlen</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, strlen.o(.text))
-<BR><BR>[Called By]<UL><LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
+<P><STRONG><a name="[9e]"></a>__aeabi_memclr4</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memseta.o(.text))
+<BR><BR>[Called By]<UL><LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_PCD_MspInit
+<LI><a href="#[b3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_MspInit
+<LI><a href="#[d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SystemClock_Config
+<LI><a href="#[e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_registers
+<LI><a href="#[d9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_discrete
+<LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
+<LI><a href="#[ce]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_create
+<LI><a href="#[cd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_callbacks_create
 </UL>
 
-<P><STRONG><a name="[e7]"></a>memcmp</STRONG> (Thumb, 26 bytes, Stack size 12 bytes, memcmp.o(.text))
+<P><STRONG><a name="[102]"></a>__aeabi_memclr8</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memseta.o(.text), UNUSED)
+
+<P><STRONG><a name="[87]"></a>_memset$wrapper</STRONG> (Thumb, 18 bytes, Stack size 8 bytes, memseta.o(.text), UNUSED)
+<BR><BR>[Calls]<UL><LI><a href="#[86]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memset
+</UL>
+
+<P><STRONG><a name="[ec]"></a>strlen</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, strlen.o(.text))
+<BR><BR>[Called By]<UL><LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
+</UL>
+
+<P><STRONG><a name="[f4]"></a>memcmp</STRONG> (Thumb, 26 bytes, Stack size 12 bytes, memcmp.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 12<LI>Call Chain = memcmp
 </UL>
-<BR>[Called By]<UL><LI><a href="#[dc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_write_file_record_res
+<BR>[Called By]<UL><LI><a href="#[e7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_write_file_record_res
 </UL>
 
-<P><STRONG><a name="[83]"></a>__aeabi_llsl</STRONG> (Thumb, 30 bytes, Stack size 0 bytes, llshl.o(.text))
-<BR><BR>[Called By]<UL><LI><a href="#[81]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_uldivmod
+<P><STRONG><a name="[103]"></a>__aeabi_uidiv</STRONG> (Thumb, 0 bytes, Stack size 12 bytes, uidiv.o(.text), UNUSED)
+
+<P><STRONG><a name="[f7]"></a>__aeabi_uidivmod</STRONG> (Thumb, 44 bytes, Stack size 12 bytes, uidiv.o(.text), UNUSED)
+<BR><BR>[Called By]<UL><LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_printf_core
 </UL>
 
-<P><STRONG><a name="[f3]"></a>_ll_shift_l</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, llshl.o(.text), UNUSED)
-
-<P><STRONG><a name="[82]"></a>__aeabi_llsr</STRONG> (Thumb, 32 bytes, Stack size 0 bytes, llushr.o(.text))
-<BR><BR>[Called By]<UL><LI><a href="#[81]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_uldivmod
+<P><STRONG><a name="[84]"></a>__aeabi_llsl</STRONG> (Thumb, 30 bytes, Stack size 0 bytes, llshl.o(.text))
+<BR><BR>[Called By]<UL><LI><a href="#[82]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_uldivmod
 </UL>
 
-<P><STRONG><a name="[f4]"></a>_ll_ushift_r</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, llushr.o(.text), UNUSED)
+<P><STRONG><a name="[104]"></a>_ll_shift_l</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, llshl.o(.text), UNUSED)
 
-<P><STRONG><a name="[80]"></a>__scatterload</STRONG> (Thumb, 38 bytes, Stack size 0 bytes, init.o(.text))
-<BR><BR>[Calls]<UL><LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__main_after_scatterload
-</UL>
-<BR>[Called By]<UL><LI><a href="#[7f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_main_scatterload
+<P><STRONG><a name="[83]"></a>__aeabi_llsr</STRONG> (Thumb, 32 bytes, Stack size 0 bytes, llushr.o(.text))
+<BR><BR>[Called By]<UL><LI><a href="#[82]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_uldivmod
 </UL>
 
-<P><STRONG><a name="[f5]"></a>__scatterload_rt2</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, init.o(.text), UNUSED)
+<P><STRONG><a name="[105]"></a>_ll_ushift_r</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, llushr.o(.text), UNUSED)
 
-<P><STRONG><a name="[f6]"></a>__decompress</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, __dczerorl2.o(.text), UNUSED)
+<P><STRONG><a name="[81]"></a>__scatterload</STRONG> (Thumb, 38 bytes, Stack size 0 bytes, init.o(.text))
+<BR><BR>[Calls]<UL><LI><a href="#[88]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__main_after_scatterload
+</UL>
+<BR>[Called By]<UL><LI><a href="#[80]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_main_scatterload
+</UL>
 
-<P><STRONG><a name="[f7]"></a>__decompress1</STRONG> (Thumb, 86 bytes, Stack size unknown bytes, __dczerorl2.o(.text), UNUSED)
+<P><STRONG><a name="[106]"></a>__scatterload_rt2</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, init.o(.text), UNUSED)
+
+<P><STRONG><a name="[107]"></a>__decompress</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, __dczerorl2.o(.text), UNUSED)
+
+<P><STRONG><a name="[108]"></a>__decompress1</STRONG> (Thumb, 86 bytes, Stack size unknown bytes, __dczerorl2.o(.text), UNUSED)
 
 <P><STRONG><a name="[4]"></a>BusFault_Handler</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, stm32u3xx_it.o(.text.BusFault_Handler))
 <BR><BR>[Calls]<UL><LI><a href="#[4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;BusFault_Handler
@@ -572,16 +579,19 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> startup_stm32u385xx.o(RESET)
 </UL>
-<P><STRONG><a name="[d6]"></a>DRT301M_ReadRegisters</STRONG> (Thumb, 542 bytes, Stack size 36 bytes, drt301m.o(.text.DRT301M_ReadRegisters))
-<BR><BR>[Stack]<UL><LI>Max Depth = 36<LI>Call Chain = DRT301M_ReadRegisters
+<P><STRONG><a name="[89]"></a>DRT301M_ReadRegisters</STRONG> (Thumb, 936 bytes, Stack size 40 bytes, drt301m.o(.text.DRT301M_ReadRegisters))
+<BR><BR>[Stack]<UL><LI>Max Depth = 48<LI>Call Chain = DRT301M_ReadRegisters &rArr; MeterRTC_Read
+</UL>
+<BR>[Calls]<UL><LI><a href="#[8a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MeterRTC_Read
 </UL>
 <BR>[Called By]<UL><LI><a href="#[73]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_holding_registers
 </UL>
 
-<P><STRONG><a name="[88]"></a>DRT301M_WriteRegisters</STRONG> (Thumb, 820 bytes, Stack size 64 bytes, drt301m.o(.text.DRT301M_WriteRegisters))
-<BR><BR>[Stack]<UL><LI>Max Depth = 64<LI>Call Chain = DRT301M_WriteRegisters
+<P><STRONG><a name="[8b]"></a>DRT301M_WriteRegisters</STRONG> (Thumb, 1036 bytes, Stack size 64 bytes, drt301m.o(.text.DRT301M_WriteRegisters))
+<BR><BR>[Stack]<UL><LI>Max Depth = 88<LI>Call Chain = DRT301M_WriteRegisters &rArr; MeterRTC_Set &rArr; update_calendar
 </UL>
-<BR>[Calls]<UL><LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
+<BR>[Calls]<UL><LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MeterRTC_Set
+<LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
 </UL>
 <BR>[Called By]<UL><LI><a href="#[78]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_write_multiple_registers
 </UL>
@@ -589,324 +599,342 @@ Global Symbols
 <P><STRONG><a name="[8]"></a>DebugMon_Handler</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, stm32u3xx_it.o(.text.DebugMon_Handler))
 <BR>[Address Reference Count : 1]<UL><LI> startup_stm32u385xx.o(RESET)
 </UL>
-<P><STRONG><a name="[9c]"></a>Error_Handler</STRONG> (Thumb, 6 bytes, Stack size 0 bytes, main.o(.text.Error_Handler))
-<BR><BR>[Called By]<UL><LI><a href="#[96]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_PCD_MspInit
-<LI><a href="#[af]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_MspInit
-<LI><a href="#[bd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_USB_PCD_Init
-<LI><a href="#[b9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_USART1_UART_Init
+<P><STRONG><a name="[a0]"></a>Error_Handler</STRONG> (Thumb, 6 bytes, Stack size 0 bytes, main.o(.text.Error_Handler))
+<BR><BR>[Called By]<UL><LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_PCD_MspInit
+<LI><a href="#[b3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_MspInit
+<LI><a href="#[be]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_LPUART1_UART_Init
+<LI><a href="#[c3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_USB_PCD_Init
+<LI><a href="#[c2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_USART1_UART_Init
 </UL>
 
-<P><STRONG><a name="[8a]"></a>HAL_DMA_Abort</STRONG> (Thumb, 168 bytes, Stack size 16 bytes, stm32u3xx_hal_dma.o(.text.HAL_DMA_Abort))
+<P><STRONG><a name="[8e]"></a>HAL_DMA_Abort</STRONG> (Thumb, 168 bytes, Stack size 16 bytes, stm32u3xx_hal_dma.o(.text.HAL_DMA_Abort))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = HAL_DMA_Abort
 </UL>
-<BR>[Calls]<UL><LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetTick
+<BR>[Calls]<UL><LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetTick
 </UL>
-<BR>[Called By]<UL><LI><a href="#[a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_IRQHandler
-</UL>
-
-<P><STRONG><a name="[ad]"></a>HAL_DMA_Abort_IT</STRONG> (Thumb, 40 bytes, Stack size 0 bytes, stm32u3xx_hal_dma.o(.text.HAL_DMA_Abort_IT))
-<BR><BR>[Called By]<UL><LI><a href="#[a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_IRQHandler
+<BR>[Called By]<UL><LI><a href="#[ab]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_IRQHandler
 </UL>
 
-<P><STRONG><a name="[8c]"></a>HAL_Delay</STRONG> (Thumb, 40 bytes, Stack size 16 bytes, stm32u3xx_hal.o(.text.HAL_Delay))
+<P><STRONG><a name="[b1]"></a>HAL_DMA_Abort_IT</STRONG> (Thumb, 40 bytes, Stack size 0 bytes, stm32u3xx_hal_dma.o(.text.HAL_DMA_Abort_IT))
+<BR><BR>[Called By]<UL><LI><a href="#[ab]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_IRQHandler
+</UL>
+
+<P><STRONG><a name="[90]"></a>HAL_Delay</STRONG> (Thumb, 40 bytes, Stack size 16 bytes, stm32u3xx_hal.o(.text.HAL_Delay))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = HAL_Delay
 </UL>
-<BR>[Calls]<UL><LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetTick
+<BR>[Calls]<UL><LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetTick
 </UL>
-<BR>[Called By]<UL><LI><a href="#[a6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCC_OscConfig
+<BR>[Called By]<UL><LI><a href="#[aa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCC_OscConfig
 </UL>
 
-<P><STRONG><a name="[b3]"></a>HAL_GPIO_Init</STRONG> (Thumb, 518 bytes, Stack size 60 bytes, stm32u3xx_hal_gpio.o(.text.HAL_GPIO_Init))
+<P><STRONG><a name="[b7]"></a>HAL_GPIO_Init</STRONG> (Thumb, 518 bytes, Stack size 60 bytes, stm32u3xx_hal_gpio.o(.text.HAL_GPIO_Init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 60<LI>Call Chain = HAL_GPIO_Init
 </UL>
-<BR>[Called By]<UL><LI><a href="#[af]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_MspInit
+<BR>[Called By]<UL><LI><a href="#[b3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_MspInit
 </UL>
 
-<P><STRONG><a name="[8b]"></a>HAL_GetTick</STRONG> (Thumb, 12 bytes, Stack size 0 bytes, stm32u3xx_hal.o(.text.HAL_GetTick))
-<BR><BR>[Called By]<UL><LI><a href="#[8a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_DMA_Abort
-<LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_Delay
-<LI><a href="#[b8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Transmit
-<LI><a href="#[9b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCCEx_PeriphCLKConfig
-<LI><a href="#[a5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCC_ClockConfig
-<LI><a href="#[a6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCC_OscConfig
-<LI><a href="#[9d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_PWREx_EnableEpodBooster
-<LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Modbus_Process
-<LI><a href="#[be]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Modbus_Init
+<P><STRONG><a name="[8f]"></a>HAL_GetTick</STRONG> (Thumb, 12 bytes, Stack size 0 bytes, stm32u3xx_hal.o(.text.HAL_GetTick))
+<BR><BR>[Called By]<UL><LI><a href="#[90]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_Delay
+<LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_DMA_Abort
+<LI><a href="#[d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_WaitOnFlagUntilTimeout
+<LI><a href="#[b6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_CheckIdleState
+<LI><a href="#[bd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Transmit
+<LI><a href="#[9f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCCEx_PeriphCLKConfig
+<LI><a href="#[a9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCC_ClockConfig
+<LI><a href="#[aa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCC_OscConfig
+<LI><a href="#[a1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_PWREx_EnableEpodBooster
+<LI><a href="#[d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Modbus_Process
+<LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Modbus_Init
+<LI><a href="#[c4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MeterRTC_Init
+<LI><a href="#[c6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;update_calendar
 <LI><a href="#[6f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;read_serial
-<LI><a href="#[ce]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_WaitOnFlagUntilTimeout
-<LI><a href="#[b2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_CheckIdleState
 </UL>
 
-<P><STRONG><a name="[bf]"></a>HAL_GetUIDw0</STRONG> (Thumb, 12 bytes, Stack size 0 bytes, stm32u3xx_hal.o(.text.HAL_GetUIDw0))
-<BR><BR>[Called By]<UL><LI><a href="#[be]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Modbus_Init
+<P><STRONG><a name="[c9]"></a>HAL_GetUIDw0</STRONG> (Thumb, 12 bytes, Stack size 0 bytes, stm32u3xx_hal.o(.text.HAL_GetUIDw0))
+<BR><BR>[Called By]<UL><LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Modbus_Init
 </UL>
 
-<P><STRONG><a name="[c0]"></a>HAL_GetUIDw1</STRONG> (Thumb, 12 bytes, Stack size 0 bytes, stm32u3xx_hal.o(.text.HAL_GetUIDw1))
-<BR><BR>[Called By]<UL><LI><a href="#[be]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Modbus_Init
+<P><STRONG><a name="[ca]"></a>HAL_GetUIDw1</STRONG> (Thumb, 12 bytes, Stack size 0 bytes, stm32u3xx_hal.o(.text.HAL_GetUIDw1))
+<BR><BR>[Called By]<UL><LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Modbus_Init
 </UL>
 
-<P><STRONG><a name="[c1]"></a>HAL_GetUIDw2</STRONG> (Thumb, 12 bytes, Stack size 0 bytes, stm32u3xx_hal.o(.text.HAL_GetUIDw2))
-<BR><BR>[Called By]<UL><LI><a href="#[be]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Modbus_Init
+<P><STRONG><a name="[cb]"></a>HAL_GetUIDw2</STRONG> (Thumb, 12 bytes, Stack size 0 bytes, stm32u3xx_hal.o(.text.HAL_GetUIDw2))
+<BR><BR>[Called By]<UL><LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Modbus_Init
 </UL>
 
-<P><STRONG><a name="[c9]"></a>HAL_IncTick</STRONG> (Thumb, 26 bytes, Stack size 0 bytes, stm32u3xx_hal.o(.text.HAL_IncTick))
+<P><STRONG><a name="[d3]"></a>HAL_IncTick</STRONG> (Thumb, 26 bytes, Stack size 0 bytes, stm32u3xx_hal.o(.text.HAL_IncTick))
 <BR><BR>[Called By]<UL><LI><a href="#[a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SysTick_Handler
 </UL>
 
-<P><STRONG><a name="[8d]"></a>HAL_Init</STRONG> (Thumb, 56 bytes, Stack size 8 bytes, stm32u3xx_hal.o(.text.HAL_Init))
+<P><STRONG><a name="[91]"></a>HAL_Init</STRONG> (Thumb, 56 bytes, Stack size 8 bytes, stm32u3xx_hal.o(.text.HAL_Init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 32<LI>Call Chain = HAL_Init &rArr; HAL_InitTick &rArr; HAL_NVIC_SetPriority
 </UL>
-<BR>[Calls]<UL><LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_InitTick
-<LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SystemCoreClockUpdate
-<LI><a href="#[90]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_SYSTICK_CLKSourceConfig
-<LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_NVIC_SetPriorityGrouping
-<LI><a href="#[92]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_MspInit
+<BR>[Calls]<UL><LI><a href="#[95]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_InitTick
+<LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SystemCoreClockUpdate
+<LI><a href="#[94]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_SYSTICK_CLKSourceConfig
+<LI><a href="#[92]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_NVIC_SetPriorityGrouping
+<LI><a href="#[96]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_MspInit
 </UL>
 <BR>[Called By]<UL><LI><a href="#[6b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[91]"></a>HAL_InitTick</STRONG> (Thumb, 162 bytes, Stack size 16 bytes, stm32u3xx_hal.o(.text.HAL_InitTick))
+<P><STRONG><a name="[95]"></a>HAL_InitTick</STRONG> (Thumb, 162 bytes, Stack size 16 bytes, stm32u3xx_hal.o(.text.HAL_InitTick))
 <BR><BR>[Stack]<UL><LI>Max Depth = 24<LI>Call Chain = HAL_InitTick &rArr; HAL_NVIC_SetPriority
 </UL>
-<BR>[Calls]<UL><LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_SYSTICK_Config
-<LI><a href="#[94]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_NVIC_SetPriority
+<BR>[Calls]<UL><LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_SYSTICK_Config
+<LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_NVIC_SetPriority
 </UL>
-<BR>[Called By]<UL><LI><a href="#[a5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCC_ClockConfig
-<LI><a href="#[a6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCC_OscConfig
-<LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_Init
+<BR>[Called By]<UL><LI><a href="#[a9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCC_ClockConfig
+<LI><a href="#[aa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCC_OscConfig
+<LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_Init
 </UL>
 
-<P><STRONG><a name="[92]"></a>HAL_MspInit</STRONG> (Thumb, 32 bytes, Stack size 4 bytes, stm32u3xx_hal_msp.o(.text.HAL_MspInit))
+<P><STRONG><a name="[96]"></a>HAL_MspInit</STRONG> (Thumb, 32 bytes, Stack size 4 bytes, stm32u3xx_hal_msp.o(.text.HAL_MspInit))
 <BR><BR>[Stack]<UL><LI>Max Depth = 4<LI>Call Chain = HAL_MspInit
 </UL>
-<BR>[Called By]<UL><LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_Init
+<BR>[Called By]<UL><LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_Init
 </UL>
 
-<P><STRONG><a name="[b4]"></a>HAL_NVIC_EnableIRQ</STRONG> (Thumb, 34 bytes, Stack size 0 bytes, stm32u3xx_hal_cortex.o(.text.HAL_NVIC_EnableIRQ))
-<BR><BR>[Called By]<UL><LI><a href="#[af]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_MspInit
+<P><STRONG><a name="[b8]"></a>HAL_NVIC_EnableIRQ</STRONG> (Thumb, 34 bytes, Stack size 0 bytes, stm32u3xx_hal_cortex.o(.text.HAL_NVIC_EnableIRQ))
+<BR><BR>[Called By]<UL><LI><a href="#[b3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_MspInit
 </UL>
 
-<P><STRONG><a name="[94]"></a>HAL_NVIC_SetPriority</STRONG> (Thumb, 86 bytes, Stack size 8 bytes, stm32u3xx_hal_cortex.o(.text.HAL_NVIC_SetPriority))
+<P><STRONG><a name="[98]"></a>HAL_NVIC_SetPriority</STRONG> (Thumb, 86 bytes, Stack size 8 bytes, stm32u3xx_hal_cortex.o(.text.HAL_NVIC_SetPriority))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = HAL_NVIC_SetPriority
 </UL>
-<BR>[Called By]<UL><LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_InitTick
-<LI><a href="#[af]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_MspInit
+<BR>[Called By]<UL><LI><a href="#[95]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_InitTick
+<LI><a href="#[b3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_MspInit
 </UL>
 
-<P><STRONG><a name="[8e]"></a>HAL_NVIC_SetPriorityGrouping</STRONG> (Thumb, 32 bytes, Stack size 0 bytes, stm32u3xx_hal_cortex.o(.text.HAL_NVIC_SetPriorityGrouping))
-<BR><BR>[Called By]<UL><LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_Init
+<P><STRONG><a name="[92]"></a>HAL_NVIC_SetPriorityGrouping</STRONG> (Thumb, 32 bytes, Stack size 0 bytes, stm32u3xx_hal_cortex.o(.text.HAL_NVIC_SetPriorityGrouping))
+<BR><BR>[Called By]<UL><LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_Init
 </UL>
 
-<P><STRONG><a name="[99]"></a>HAL_PCDEx_ActivateLPM</STRONG> (Thumb, 34 bytes, Stack size 0 bytes, stm32u3xx_hal_pcd_ex.o(.text.HAL_PCDEx_ActivateLPM))
-<BR><BR>[Called By]<UL><LI><a href="#[95]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_PCD_Init
+<P><STRONG><a name="[9d]"></a>HAL_PCDEx_ActivateLPM</STRONG> (Thumb, 34 bytes, Stack size 0 bytes, stm32u3xx_hal_pcd_ex.o(.text.HAL_PCDEx_ActivateLPM))
+<BR><BR>[Called By]<UL><LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_PCD_Init
 </UL>
 
-<P><STRONG><a name="[95]"></a>HAL_PCD_Init</STRONG> (Thumb, 544 bytes, Stack size 24 bytes, stm32u3xx_hal_pcd.o(.text.HAL_PCD_Init))
+<P><STRONG><a name="[99]"></a>HAL_PCD_Init</STRONG> (Thumb, 544 bytes, Stack size 24 bytes, stm32u3xx_hal_pcd.o(.text.HAL_PCD_Init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 184<LI>Call Chain = HAL_PCD_Init &rArr; HAL_PCD_MspInit &rArr; HAL_RCCEx_PeriphCLKConfig
 </UL>
-<BR>[Calls]<UL><LI><a href="#[96]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_PCD_MspInit
-<LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_PCDEx_ActivateLPM
-<LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USB_DevInit
-<LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USB_DisableGlobalInt
+<BR>[Calls]<UL><LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_PCD_MspInit
+<LI><a href="#[9d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_PCDEx_ActivateLPM
+<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USB_DevInit
+<LI><a href="#[9b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USB_DisableGlobalInt
 </UL>
-<BR>[Called By]<UL><LI><a href="#[bd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_USB_PCD_Init
+<BR>[Called By]<UL><LI><a href="#[c3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_USB_PCD_Init
 </UL>
 
-<P><STRONG><a name="[96]"></a>HAL_PCD_MspInit</STRONG> (Thumb, 98 bytes, Stack size 136 bytes, usb.o(.text.HAL_PCD_MspInit))
+<P><STRONG><a name="[9a]"></a>HAL_PCD_MspInit</STRONG> (Thumb, 98 bytes, Stack size 136 bytes, usb.o(.text.HAL_PCD_MspInit))
 <BR><BR>[Stack]<UL><LI>Max Depth = 160<LI>Call Chain = HAL_PCD_MspInit &rArr; HAL_RCCEx_PeriphCLKConfig
 </UL>
-<BR>[Calls]<UL><LI><a href="#[9b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCCEx_PeriphCLKConfig
-<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Error_Handler
-<LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4
+<BR>[Calls]<UL><LI><a href="#[9f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCCEx_PeriphCLKConfig
+<LI><a href="#[a0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Error_Handler
+<LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4
 </UL>
-<BR>[Called By]<UL><LI><a href="#[95]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_PCD_Init
-</UL>
-
-<P><STRONG><a name="[cb]"></a>HAL_PWREx_ConfigSupply</STRONG> (Thumb, 188 bytes, Stack size 0 bytes, stm32u3xx_hal_pwr_ex.o(.text.HAL_PWREx_ConfigSupply))
-<BR><BR>[Called By]<UL><LI><a href="#[ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SystemClock_Config
+<BR>[Called By]<UL><LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_PCD_Init
 </UL>
 
-<P><STRONG><a name="[cd]"></a>HAL_PWREx_ControlVoltageScaling</STRONG> (Thumb, 128 bytes, Stack size 0 bytes, stm32u3xx_hal_pwr_ex.o(.text.HAL_PWREx_ControlVoltageScaling))
-<BR><BR>[Called By]<UL><LI><a href="#[ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SystemClock_Config
+<P><STRONG><a name="[d5]"></a>HAL_PWREx_ConfigSupply</STRONG> (Thumb, 188 bytes, Stack size 0 bytes, stm32u3xx_hal_pwr_ex.o(.text.HAL_PWREx_ConfigSupply))
+<BR><BR>[Called By]<UL><LI><a href="#[d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SystemClock_Config
 </UL>
 
-<P><STRONG><a name="[9d]"></a>HAL_PWREx_EnableEpodBooster</STRONG> (Thumb, 64 bytes, Stack size 16 bytes, stm32u3xx_hal_pwr_ex.o(.text.HAL_PWREx_EnableEpodBooster))
+<P><STRONG><a name="[d7]"></a>HAL_PWREx_ControlVoltageScaling</STRONG> (Thumb, 128 bytes, Stack size 0 bytes, stm32u3xx_hal_pwr_ex.o(.text.HAL_PWREx_ControlVoltageScaling))
+<BR><BR>[Called By]<UL><LI><a href="#[d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SystemClock_Config
+</UL>
+
+<P><STRONG><a name="[a1]"></a>HAL_PWREx_EnableEpodBooster</STRONG> (Thumb, 64 bytes, Stack size 16 bytes, stm32u3xx_hal_pwr_ex.o(.text.HAL_PWREx_EnableEpodBooster))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = HAL_PWREx_EnableEpodBooster
 </UL>
-<BR>[Calls]<UL><LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetTick
+<BR>[Calls]<UL><LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetTick
 </UL>
-<BR>[Called By]<UL><LI><a href="#[ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SystemClock_Config
-</UL>
-
-<P><STRONG><a name="[cc]"></a>HAL_RCCEx_EpodBoosterClkConfig</STRONG> (Thumb, 68 bytes, Stack size 0 bytes, stm32u3xx_hal_rcc_ex.o(.text.HAL_RCCEx_EpodBoosterClkConfig))
-<BR><BR>[Called By]<UL><LI><a href="#[ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SystemClock_Config
+<BR>[Called By]<UL><LI><a href="#[d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SystemClock_Config
 </UL>
 
-<P><STRONG><a name="[9e]"></a>HAL_RCCEx_GetPeriphCLKFreq</STRONG> (Thumb, 1342 bytes, Stack size 8 bytes, stm32u3xx_hal_rcc_ex.o(.text.HAL_RCCEx_GetPeriphCLKFreq))
+<P><STRONG><a name="[c7]"></a>HAL_PWR_DisableBkUpAccess</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, stm32u3xx_hal_pwr.o(.text.HAL_PWR_DisableBkUpAccess))
+<BR><BR>[Called By]<UL><LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MeterRTC_Set
+<LI><a href="#[c4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MeterRTC_Init
+</UL>
+
+<P><STRONG><a name="[c5]"></a>HAL_PWR_EnableBkUpAccess</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, stm32u3xx_hal_pwr.o(.text.HAL_PWR_EnableBkUpAccess))
+<BR><BR>[Called By]<UL><LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MeterRTC_Set
+<LI><a href="#[c4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MeterRTC_Init
+</UL>
+
+<P><STRONG><a name="[d6]"></a>HAL_RCCEx_EpodBoosterClkConfig</STRONG> (Thumb, 68 bytes, Stack size 0 bytes, stm32u3xx_hal_rcc_ex.o(.text.HAL_RCCEx_EpodBoosterClkConfig))
+<BR><BR>[Called By]<UL><LI><a href="#[d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SystemClock_Config
+</UL>
+
+<P><STRONG><a name="[a2]"></a>HAL_RCCEx_GetPeriphCLKFreq</STRONG> (Thumb, 1342 bytes, Stack size 8 bytes, stm32u3xx_hal_rcc_ex.o(.text.HAL_RCCEx_GetPeriphCLKFreq))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = HAL_RCCEx_GetPeriphCLKFreq
 </UL>
-<BR>[Calls]<UL><LI><a href="#[a4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCC_GetMSIKFreq
-<LI><a href="#[a2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCC_GetPCLK3Freq
-<LI><a href="#[9f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCC_GetPCLK2Freq
-<LI><a href="#[a1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCC_GetPCLK1Freq
-<LI><a href="#[a0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCC_GetHCLKFreq
-<LI><a href="#[a3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCC_GetSysClockFreq
+<BR>[Calls]<UL><LI><a href="#[a8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCC_GetMSIKFreq
+<LI><a href="#[a6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCC_GetPCLK3Freq
+<LI><a href="#[a3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCC_GetPCLK2Freq
+<LI><a href="#[a5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCC_GetPCLK1Freq
+<LI><a href="#[a4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCC_GetHCLKFreq
+<LI><a href="#[a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCC_GetSysClockFreq
 </UL>
-<BR>[Called By]<UL><LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_SetConfig
+<BR>[Called By]<UL><LI><a href="#[b5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_SetConfig
 </UL>
 
-<P><STRONG><a name="[9b]"></a>HAL_RCCEx_PeriphCLKConfig</STRONG> (Thumb, 840 bytes, Stack size 24 bytes, stm32u3xx_hal_rcc_ex.o(.text.HAL_RCCEx_PeriphCLKConfig))
+<P><STRONG><a name="[9f]"></a>HAL_RCCEx_PeriphCLKConfig</STRONG> (Thumb, 840 bytes, Stack size 24 bytes, stm32u3xx_hal_rcc_ex.o(.text.HAL_RCCEx_PeriphCLKConfig))
 <BR><BR>[Stack]<UL><LI>Max Depth = 24<LI>Call Chain = HAL_RCCEx_PeriphCLKConfig
 </UL>
-<BR>[Calls]<UL><LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetTick
+<BR>[Calls]<UL><LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetTick
 </UL>
-<BR>[Called By]<UL><LI><a href="#[96]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_PCD_MspInit
-<LI><a href="#[af]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_MspInit
+<BR>[Called By]<UL><LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_PCD_MspInit
+<LI><a href="#[b3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_MspInit
 </UL>
 
-<P><STRONG><a name="[a5]"></a>HAL_RCC_ClockConfig</STRONG> (Thumb, 402 bytes, Stack size 32 bytes, stm32u3xx_hal_rcc.o(.text.HAL_RCC_ClockConfig))
+<P><STRONG><a name="[a9]"></a>HAL_RCC_ClockConfig</STRONG> (Thumb, 402 bytes, Stack size 32 bytes, stm32u3xx_hal_rcc.o(.text.HAL_RCC_ClockConfig))
 <BR><BR>[Stack]<UL><LI>Max Depth = 56<LI>Call Chain = HAL_RCC_ClockConfig &rArr; HAL_InitTick &rArr; HAL_NVIC_SetPriority
 </UL>
-<BR>[Calls]<UL><LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetTick
-<LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_InitTick
+<BR>[Calls]<UL><LI><a href="#[95]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_InitTick
+<LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetTick
 </UL>
-<BR>[Called By]<UL><LI><a href="#[ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SystemClock_Config
-</UL>
-
-<P><STRONG><a name="[a0]"></a>HAL_RCC_GetHCLKFreq</STRONG> (Thumb, 112 bytes, Stack size 0 bytes, stm32u3xx_hal_rcc.o(.text.HAL_RCC_GetHCLKFreq))
-<BR><BR>[Called By]<UL><LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCCEx_GetPeriphCLKFreq
+<BR>[Called By]<UL><LI><a href="#[d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SystemClock_Config
 </UL>
 
-<P><STRONG><a name="[a4]"></a>HAL_RCC_GetMSIKFreq</STRONG> (Thumb, 58 bytes, Stack size 0 bytes, stm32u3xx_hal_rcc.o(.text.HAL_RCC_GetMSIKFreq))
-<BR><BR>[Called By]<UL><LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCCEx_GetPeriphCLKFreq
+<P><STRONG><a name="[a4]"></a>HAL_RCC_GetHCLKFreq</STRONG> (Thumb, 112 bytes, Stack size 0 bytes, stm32u3xx_hal_rcc.o(.text.HAL_RCC_GetHCLKFreq))
+<BR><BR>[Called By]<UL><LI><a href="#[a2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCCEx_GetPeriphCLKFreq
 </UL>
 
-<P><STRONG><a name="[a1]"></a>HAL_RCC_GetPCLK1Freq</STRONG> (Thumb, 132 bytes, Stack size 0 bytes, stm32u3xx_hal_rcc.o(.text.HAL_RCC_GetPCLK1Freq))
-<BR><BR>[Called By]<UL><LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCCEx_GetPeriphCLKFreq
+<P><STRONG><a name="[a8]"></a>HAL_RCC_GetMSIKFreq</STRONG> (Thumb, 58 bytes, Stack size 0 bytes, stm32u3xx_hal_rcc.o(.text.HAL_RCC_GetMSIKFreq))
+<BR><BR>[Called By]<UL><LI><a href="#[a2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCCEx_GetPeriphCLKFreq
 </UL>
 
-<P><STRONG><a name="[9f]"></a>HAL_RCC_GetPCLK2Freq</STRONG> (Thumb, 132 bytes, Stack size 0 bytes, stm32u3xx_hal_rcc.o(.text.HAL_RCC_GetPCLK2Freq))
-<BR><BR>[Called By]<UL><LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCCEx_GetPeriphCLKFreq
+<P><STRONG><a name="[a5]"></a>HAL_RCC_GetPCLK1Freq</STRONG> (Thumb, 132 bytes, Stack size 0 bytes, stm32u3xx_hal_rcc.o(.text.HAL_RCC_GetPCLK1Freq))
+<BR><BR>[Called By]<UL><LI><a href="#[a2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCCEx_GetPeriphCLKFreq
 </UL>
 
-<P><STRONG><a name="[a2]"></a>HAL_RCC_GetPCLK3Freq</STRONG> (Thumb, 128 bytes, Stack size 0 bytes, stm32u3xx_hal_rcc.o(.text.HAL_RCC_GetPCLK3Freq))
-<BR><BR>[Called By]<UL><LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCCEx_GetPeriphCLKFreq
+<P><STRONG><a name="[a3]"></a>HAL_RCC_GetPCLK2Freq</STRONG> (Thumb, 132 bytes, Stack size 0 bytes, stm32u3xx_hal_rcc.o(.text.HAL_RCC_GetPCLK2Freq))
+<BR><BR>[Called By]<UL><LI><a href="#[a2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCCEx_GetPeriphCLKFreq
 </UL>
 
-<P><STRONG><a name="[a3]"></a>HAL_RCC_GetSysClockFreq</STRONG> (Thumb, 84 bytes, Stack size 0 bytes, stm32u3xx_hal_rcc.o(.text.HAL_RCC_GetSysClockFreq))
-<BR><BR>[Called By]<UL><LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCCEx_GetPeriphCLKFreq
-<LI><a href="#[a6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCC_OscConfig
+<P><STRONG><a name="[a6]"></a>HAL_RCC_GetPCLK3Freq</STRONG> (Thumb, 128 bytes, Stack size 0 bytes, stm32u3xx_hal_rcc.o(.text.HAL_RCC_GetPCLK3Freq))
+<BR><BR>[Called By]<UL><LI><a href="#[a2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCCEx_GetPeriphCLKFreq
 </UL>
 
-<P><STRONG><a name="[a6]"></a>HAL_RCC_OscConfig</STRONG> (Thumb, 1256 bytes, Stack size 40 bytes, stm32u3xx_hal_rcc.o(.text.HAL_RCC_OscConfig))
+<P><STRONG><a name="[a7]"></a>HAL_RCC_GetSysClockFreq</STRONG> (Thumb, 84 bytes, Stack size 0 bytes, stm32u3xx_hal_rcc.o(.text.HAL_RCC_GetSysClockFreq))
+<BR><BR>[Called By]<UL><LI><a href="#[a2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCCEx_GetPeriphCLKFreq
+<LI><a href="#[aa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCC_OscConfig
+</UL>
+
+<P><STRONG><a name="[aa]"></a>HAL_RCC_OscConfig</STRONG> (Thumb, 1256 bytes, Stack size 40 bytes, stm32u3xx_hal_rcc.o(.text.HAL_RCC_OscConfig))
 <BR><BR>[Stack]<UL><LI>Max Depth = 64<LI>Call Chain = HAL_RCC_OscConfig &rArr; HAL_InitTick &rArr; HAL_NVIC_SetPriority
 </UL>
-<BR>[Calls]<UL><LI><a href="#[a3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCC_GetSysClockFreq
-<LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_Delay
-<LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetTick
-<LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_InitTick
+<BR>[Calls]<UL><LI><a href="#[a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCC_GetSysClockFreq
+<LI><a href="#[90]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_Delay
+<LI><a href="#[95]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_InitTick
+<LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetTick
 </UL>
-<BR>[Called By]<UL><LI><a href="#[ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SystemClock_Config
-</UL>
-
-<P><STRONG><a name="[90]"></a>HAL_SYSTICK_CLKSourceConfig</STRONG> (Thumb, 118 bytes, Stack size 0 bytes, stm32u3xx_hal_cortex.o(.text.HAL_SYSTICK_CLKSourceConfig))
-<BR><BR>[Called By]<UL><LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_Init
+<BR>[Called By]<UL><LI><a href="#[d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SystemClock_Config
 </UL>
 
-<P><STRONG><a name="[93]"></a>HAL_SYSTICK_Config</STRONG> (Thumb, 36 bytes, Stack size 0 bytes, stm32u3xx_hal_cortex.o(.text.HAL_SYSTICK_Config))
-<BR><BR>[Called By]<UL><LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_InitTick
+<P><STRONG><a name="[94]"></a>HAL_SYSTICK_CLKSourceConfig</STRONG> (Thumb, 118 bytes, Stack size 0 bytes, stm32u3xx_hal_cortex.o(.text.HAL_SYSTICK_CLKSourceConfig))
+<BR><BR>[Called By]<UL><LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_Init
 </UL>
 
-<P><STRONG><a name="[bc]"></a>HAL_UARTEx_DisableFifoMode</STRONG> (Thumb, 54 bytes, Stack size 0 bytes, stm32u3xx_hal_uart_ex.o(.text.HAL_UARTEx_DisableFifoMode))
-<BR><BR>[Called By]<UL><LI><a href="#[b9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_USART1_UART_Init
+<P><STRONG><a name="[97]"></a>HAL_SYSTICK_Config</STRONG> (Thumb, 36 bytes, Stack size 0 bytes, stm32u3xx_hal_cortex.o(.text.HAL_SYSTICK_Config))
+<BR><BR>[Called By]<UL><LI><a href="#[95]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_InitTick
 </UL>
 
-<P><STRONG><a name="[a9]"></a>HAL_UARTEx_RxEventCallback</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, stm32u3xx_hal_uart.o(.text.HAL_UARTEx_RxEventCallback))
+<P><STRONG><a name="[c1]"></a>HAL_UARTEx_DisableFifoMode</STRONG> (Thumb, 54 bytes, Stack size 0 bytes, stm32u3xx_hal_uart_ex.o(.text.HAL_UARTEx_DisableFifoMode))
+<BR><BR>[Called By]<UL><LI><a href="#[be]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_LPUART1_UART_Init
+<LI><a href="#[c2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_USART1_UART_Init
+</UL>
+
+<P><STRONG><a name="[ad]"></a>HAL_UARTEx_RxEventCallback</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, stm32u3xx_hal_uart.o(.text.HAL_UARTEx_RxEventCallback))
 <BR><BR>[Called By]<UL><LI><a href="#[7c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_RxISR_16BIT_FIFOEN
 <LI><a href="#[79]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_RxISR_16BIT
 <LI><a href="#[7b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_RxISR_8BIT_FIFOEN
 <LI><a href="#[7a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_RxISR_8BIT
-<LI><a href="#[a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_IRQHandler
+<LI><a href="#[ab]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_IRQHandler
 </UL>
 
-<P><STRONG><a name="[ab]"></a>HAL_UARTEx_RxFifoFullCallback</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, stm32u3xx_hal_uart_ex.o(.text.HAL_UARTEx_RxFifoFullCallback))
-<BR><BR>[Called By]<UL><LI><a href="#[a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_IRQHandler
+<P><STRONG><a name="[af]"></a>HAL_UARTEx_RxFifoFullCallback</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, stm32u3xx_hal_uart_ex.o(.text.HAL_UARTEx_RxFifoFullCallback))
+<BR><BR>[Called By]<UL><LI><a href="#[ab]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_IRQHandler
 </UL>
 
-<P><STRONG><a name="[bb]"></a>HAL_UARTEx_SetRxFifoThreshold</STRONG> (Thumb, 140 bytes, Stack size 16 bytes, stm32u3xx_hal_uart_ex.o(.text.HAL_UARTEx_SetRxFifoThreshold))
+<P><STRONG><a name="[c0]"></a>HAL_UARTEx_SetRxFifoThreshold</STRONG> (Thumb, 140 bytes, Stack size 16 bytes, stm32u3xx_hal_uart_ex.o(.text.HAL_UARTEx_SetRxFifoThreshold))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = HAL_UARTEx_SetRxFifoThreshold
 </UL>
-<BR>[Called By]<UL><LI><a href="#[b9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_USART1_UART_Init
+<BR>[Called By]<UL><LI><a href="#[be]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_LPUART1_UART_Init
+<LI><a href="#[c2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_USART1_UART_Init
 </UL>
 
-<P><STRONG><a name="[ba]"></a>HAL_UARTEx_SetTxFifoThreshold</STRONG> (Thumb, 140 bytes, Stack size 16 bytes, stm32u3xx_hal_uart_ex.o(.text.HAL_UARTEx_SetTxFifoThreshold))
+<P><STRONG><a name="[bf]"></a>HAL_UARTEx_SetTxFifoThreshold</STRONG> (Thumb, 140 bytes, Stack size 16 bytes, stm32u3xx_hal_uart_ex.o(.text.HAL_UARTEx_SetTxFifoThreshold))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = HAL_UARTEx_SetTxFifoThreshold
 </UL>
-<BR>[Called By]<UL><LI><a href="#[b9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_USART1_UART_Init
+<BR>[Called By]<UL><LI><a href="#[be]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_LPUART1_UART_Init
+<LI><a href="#[c2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_USART1_UART_Init
 </UL>
 
-<P><STRONG><a name="[aa]"></a>HAL_UARTEx_TxFifoEmptyCallback</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, stm32u3xx_hal_uart_ex.o(.text.HAL_UARTEx_TxFifoEmptyCallback))
-<BR><BR>[Called By]<UL><LI><a href="#[a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_IRQHandler
+<P><STRONG><a name="[ae]"></a>HAL_UARTEx_TxFifoEmptyCallback</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, stm32u3xx_hal_uart_ex.o(.text.HAL_UARTEx_TxFifoEmptyCallback))
+<BR><BR>[Called By]<UL><LI><a href="#[ab]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_IRQHandler
 </UL>
 
-<P><STRONG><a name="[ac]"></a>HAL_UART_ErrorCallback</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, stm32u3xx_hal_uart.o(.text.HAL_UART_ErrorCallback))
+<P><STRONG><a name="[b0]"></a>HAL_UART_ErrorCallback</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, stm32u3xx_hal_uart.o(.text.HAL_UART_ErrorCallback))
 <BR><BR>[Called By]<UL><LI><a href="#[6e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_DMAAbortOnError
 <LI><a href="#[7c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_RxISR_16BIT_FIFOEN
 <LI><a href="#[7b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_RxISR_8BIT_FIFOEN
-<LI><a href="#[a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_IRQHandler
+<LI><a href="#[ab]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_IRQHandler
 </UL>
 
-<P><STRONG><a name="[a7]"></a>HAL_UART_IRQHandler</STRONG> (Thumb, 1588 bytes, Stack size 16 bytes, stm32u3xx_hal_uart.o(.text.HAL_UART_IRQHandler))
+<P><STRONG><a name="[ab]"></a>HAL_UART_IRQHandler</STRONG> (Thumb, 1588 bytes, Stack size 16 bytes, stm32u3xx_hal_uart.o(.text.HAL_UART_IRQHandler))
 <BR><BR>[Stack]<UL><LI>Max Depth = 32<LI>Call Chain = HAL_UART_IRQHandler &rArr; HAL_DMA_Abort
 </UL>
-<BR>[Calls]<UL><LI><a href="#[ad]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_DMA_Abort_IT
-<LI><a href="#[8a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_DMA_Abort
-<LI><a href="#[ab]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UARTEx_RxFifoFullCallback
-<LI><a href="#[aa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UARTEx_TxFifoEmptyCallback
-<LI><a href="#[a9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UARTEx_RxEventCallback
-<LI><a href="#[ac]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_ErrorCallback
-<LI><a href="#[a8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_TxCpltCallback
+<BR>[Calls]<UL><LI><a href="#[af]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UARTEx_RxFifoFullCallback
+<LI><a href="#[ae]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UARTEx_TxFifoEmptyCallback
+<LI><a href="#[ad]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UARTEx_RxEventCallback
+<LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_DMA_Abort_IT
+<LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_DMA_Abort
+<LI><a href="#[b0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_ErrorCallback
+<LI><a href="#[ac]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_TxCpltCallback
 </UL>
 <BR>[Called By]<UL><LI><a href="#[45]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USART1_IRQHandler
 </UL>
 
-<P><STRONG><a name="[ae]"></a>HAL_UART_Init</STRONG> (Thumb, 100 bytes, Stack size 8 bytes, stm32u3xx_hal_uart.o(.text.HAL_UART_Init))
-<BR><BR>[Stack]<UL><LI>Max Depth = 228<LI>Call Chain = HAL_UART_Init &rArr; HAL_UART_MspInit &rArr; HAL_GPIO_Init
+<P><STRONG><a name="[b2]"></a>HAL_UART_Init</STRONG> (Thumb, 100 bytes, Stack size 8 bytes, stm32u3xx_hal_uart.o(.text.HAL_UART_Init))
+<BR><BR>[Stack]<UL><LI>Max Depth = 220<LI>Call Chain = HAL_UART_Init &rArr; HAL_UART_MspInit &rArr; HAL_GPIO_Init
 </UL>
-<BR>[Calls]<UL><LI><a href="#[af]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_MspInit
-<LI><a href="#[b2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_CheckIdleState
-<LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_SetConfig
-<LI><a href="#[b0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_AdvFeatureConfig
+<BR>[Calls]<UL><LI><a href="#[b6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_CheckIdleState
+<LI><a href="#[b5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_SetConfig
+<LI><a href="#[b4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_AdvFeatureConfig
+<LI><a href="#[b3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_MspInit
 </UL>
-<BR>[Called By]<UL><LI><a href="#[b9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_USART1_UART_Init
-</UL>
-
-<P><STRONG><a name="[af]"></a>HAL_UART_MspInit</STRONG> (Thumb, 164 bytes, Stack size 160 bytes, usart.o(.text.HAL_UART_MspInit))
-<BR><BR>[Stack]<UL><LI>Max Depth = 220<LI>Call Chain = HAL_UART_MspInit &rArr; HAL_GPIO_Init
-</UL>
-<BR>[Calls]<UL><LI><a href="#[b4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_NVIC_EnableIRQ
-<LI><a href="#[94]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_NVIC_SetPriority
-<LI><a href="#[b3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GPIO_Init
-<LI><a href="#[9b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCCEx_PeriphCLKConfig
-<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Error_Handler
-<LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4
-</UL>
-<BR>[Called By]<UL><LI><a href="#[ae]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Init
+<BR>[Called By]<UL><LI><a href="#[be]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_LPUART1_UART_Init
+<LI><a href="#[c2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_USART1_UART_Init
 </UL>
 
-<P><STRONG><a name="[b5]"></a>HAL_UART_Receive_IT</STRONG> (Thumb, 170 bytes, Stack size 8 bytes, stm32u3xx_hal_uart.o(.text.HAL_UART_Receive_IT))
+<P><STRONG><a name="[b3]"></a>HAL_UART_MspInit</STRONG> (Thumb, 266 bytes, Stack size 152 bytes, usart.o(.text.HAL_UART_MspInit))
+<BR><BR>[Stack]<UL><LI>Max Depth = 212<LI>Call Chain = HAL_UART_MspInit &rArr; HAL_GPIO_Init
+</UL>
+<BR>[Calls]<UL><LI><a href="#[b8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_NVIC_EnableIRQ
+<LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_NVIC_SetPriority
+<LI><a href="#[b7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GPIO_Init
+<LI><a href="#[9f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCCEx_PeriphCLKConfig
+<LI><a href="#[a0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Error_Handler
+<LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4
+</UL>
+<BR>[Called By]<UL><LI><a href="#[b2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Init
+</UL>
+
+<P><STRONG><a name="[b9]"></a>HAL_UART_Receive_IT</STRONG> (Thumb, 170 bytes, Stack size 8 bytes, stm32u3xx_hal_uart.o(.text.HAL_UART_Receive_IT))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = HAL_UART_Receive_IT
 </UL>
-<BR>[Calls]<UL><LI><a href="#[b6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_Start_Receive_IT
+<BR>[Calls]<UL><LI><a href="#[ba]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_Start_Receive_IT
 </UL>
-<BR>[Called By]<UL><LI><a href="#[be]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Modbus_Init
-<LI><a href="#[b7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_RxCpltCallback
+<BR>[Called By]<UL><LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Modbus_Init
+<LI><a href="#[bb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_RxCpltCallback
 </UL>
 
-<P><STRONG><a name="[b7]"></a>HAL_UART_RxCpltCallback</STRONG> (Thumb, 78 bytes, Stack size 0 bytes, modbus.o(.text.HAL_UART_RxCpltCallback))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = HAL_UART_RxCpltCallback &rArr; HAL_UART_Receive_IT
+<P><STRONG><a name="[bb]"></a>HAL_UART_RxCpltCallback</STRONG> (Thumb, 60 bytes, Stack size 8 bytes, modbus.o(.text.HAL_UART_RxCpltCallback))
+<BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = HAL_UART_RxCpltCallback &rArr; HAL_UART_Receive_IT
 </UL>
-<BR>[Calls]<UL><LI><a href="#[b5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Receive_IT
+<BR>[Calls]<UL><LI><a href="#[b9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Receive_IT
+<LI><a href="#[bc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;cb_produce
 </UL>
 <BR>[Called By]<UL><LI><a href="#[7c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_RxISR_16BIT_FIFOEN
 <LI><a href="#[79]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_RxISR_16BIT
@@ -914,16 +942,17 @@ Global Symbols
 <LI><a href="#[7a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_RxISR_8BIT
 </UL>
 
-<P><STRONG><a name="[b8]"></a>HAL_UART_Transmit</STRONG> (Thumb, 364 bytes, Stack size 32 bytes, stm32u3xx_hal_uart.o(.text.HAL_UART_Transmit))
+<P><STRONG><a name="[bd]"></a>HAL_UART_Transmit</STRONG> (Thumb, 364 bytes, Stack size 32 bytes, stm32u3xx_hal_uart.o(.text.HAL_UART_Transmit))
 <BR><BR>[Stack]<UL><LI>Max Depth = 32<LI>Call Chain = HAL_UART_Transmit
 </UL>
-<BR>[Calls]<UL><LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetTick
+<BR>[Calls]<UL><LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetTick
 </UL>
-<BR>[Called By]<UL><LI><a href="#[70]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;write_serial
+<BR>[Called By]<UL><LI><a href="#[7f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;fputc
+<LI><a href="#[70]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;write_serial
 </UL>
 
-<P><STRONG><a name="[a8]"></a>HAL_UART_TxCpltCallback</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, stm32u3xx_hal_uart.o(.text.HAL_UART_TxCpltCallback))
-<BR><BR>[Called By]<UL><LI><a href="#[a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_IRQHandler
+<P><STRONG><a name="[ac]"></a>HAL_UART_TxCpltCallback</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, stm32u3xx_hal_uart.o(.text.HAL_UART_TxCpltCallback))
+<BR><BR>[Called By]<UL><LI><a href="#[ab]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_IRQHandler
 </UL>
 
 <P><STRONG><a name="[2]"></a>HardFault_Handler</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, stm32u3xx_it.o(.text.HardFault_Handler))
@@ -933,29 +962,41 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> startup_stm32u385xx.o(RESET)
 </UL>
-<P><STRONG><a name="[dd]"></a>MX_GPIO_Init</STRONG> (Thumb, 32 bytes, Stack size 4 bytes, gpio.o(.text.MX_GPIO_Init))
+<P><STRONG><a name="[e8]"></a>MX_GPIO_Init</STRONG> (Thumb, 32 bytes, Stack size 4 bytes, gpio.o(.text.MX_GPIO_Init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 4<LI>Call Chain = MX_GPIO_Init
 </UL>
 <BR>[Called By]<UL><LI><a href="#[6b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[b9]"></a>MX_USART1_UART_Init</STRONG> (Thumb, 132 bytes, Stack size 8 bytes, usart.o(.text.MX_USART1_UART_Init))
-<BR><BR>[Stack]<UL><LI>Max Depth = 236<LI>Call Chain = MX_USART1_UART_Init &rArr; HAL_UART_Init &rArr; HAL_UART_MspInit &rArr; HAL_GPIO_Init
+<P><STRONG><a name="[be]"></a>MX_LPUART1_UART_Init</STRONG> (Thumb, 132 bytes, Stack size 8 bytes, usart.o(.text.MX_LPUART1_UART_Init))
+<BR><BR>[Stack]<UL><LI>Max Depth = 228<LI>Call Chain = MX_LPUART1_UART_Init &rArr; HAL_UART_Init &rArr; HAL_UART_MspInit &rArr; HAL_GPIO_Init
 </UL>
-<BR>[Calls]<UL><LI><a href="#[bc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UARTEx_DisableFifoMode
-<LI><a href="#[bb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UARTEx_SetRxFifoThreshold
-<LI><a href="#[ba]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UARTEx_SetTxFifoThreshold
-<LI><a href="#[ae]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Init
-<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Error_Handler
+<BR>[Calls]<UL><LI><a href="#[c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UARTEx_DisableFifoMode
+<LI><a href="#[c0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UARTEx_SetRxFifoThreshold
+<LI><a href="#[bf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UARTEx_SetTxFifoThreshold
+<LI><a href="#[b2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Init
+<LI><a href="#[a0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Error_Handler
 </UL>
 <BR>[Called By]<UL><LI><a href="#[6b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[bd]"></a>MX_USB_PCD_Init</STRONG> (Thumb, 58 bytes, Stack size 8 bytes, usb.o(.text.MX_USB_PCD_Init))
+<P><STRONG><a name="[c2]"></a>MX_USART1_UART_Init</STRONG> (Thumb, 132 bytes, Stack size 8 bytes, usart.o(.text.MX_USART1_UART_Init))
+<BR><BR>[Stack]<UL><LI>Max Depth = 228<LI>Call Chain = MX_USART1_UART_Init &rArr; HAL_UART_Init &rArr; HAL_UART_MspInit &rArr; HAL_GPIO_Init
+</UL>
+<BR>[Calls]<UL><LI><a href="#[c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UARTEx_DisableFifoMode
+<LI><a href="#[c0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UARTEx_SetRxFifoThreshold
+<LI><a href="#[bf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UARTEx_SetTxFifoThreshold
+<LI><a href="#[b2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Init
+<LI><a href="#[a0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Error_Handler
+</UL>
+<BR>[Called By]<UL><LI><a href="#[6b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
+</UL>
+
+<P><STRONG><a name="[c3]"></a>MX_USB_PCD_Init</STRONG> (Thumb, 58 bytes, Stack size 8 bytes, usb.o(.text.MX_USB_PCD_Init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 192<LI>Call Chain = MX_USB_PCD_Init &rArr; HAL_PCD_Init &rArr; HAL_PCD_MspInit &rArr; HAL_RCCEx_PeriphCLKConfig
 </UL>
-<BR>[Calls]<UL><LI><a href="#[95]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_PCD_Init
-<LI><a href="#[9c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Error_Handler
+<BR>[Calls]<UL><LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_PCD_Init
+<LI><a href="#[a0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Error_Handler
 </UL>
 <BR>[Called By]<UL><LI><a href="#[6b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
@@ -967,31 +1008,58 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> startup_stm32u385xx.o(RESET)
 </UL>
-<P><STRONG><a name="[be]"></a>Modbus_Init</STRONG> (Thumb, 332 bytes, Stack size 24 bytes, modbus.o(.text.Modbus_Init))
-<BR><BR>[Stack]<UL><LI>Max Depth = 48<LI>Call Chain = Modbus_Init &rArr; nmbs_server_create
+<P><STRONG><a name="[c4]"></a>MeterRTC_Init</STRONG> (Thumb, 270 bytes, Stack size 24 bytes, meter_rtc.o(.text.MeterRTC_Init))
+<BR><BR>[Stack]<UL><LI>Max Depth = 40<LI>Call Chain = MeterRTC_Init &rArr; update_calendar
 </UL>
-<BR>[Calls]<UL><LI><a href="#[c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetUIDw2
-<LI><a href="#[c0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetUIDw1
-<LI><a href="#[bf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetUIDw0
-<LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetTick
-<LI><a href="#[c6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_set_byte_timeout
-<LI><a href="#[c5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_set_read_timeout
-<LI><a href="#[c4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_create
-<LI><a href="#[c3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_callbacks_create
-<LI><a href="#[c2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_platform_conf_create
-<LI><a href="#[b5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Receive_IT
+<BR>[Calls]<UL><LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_PWR_DisableBkUpAccess
+<LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetTick
+<LI><a href="#[c5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_PWR_EnableBkUpAccess
+<LI><a href="#[c6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;update_calendar
 </UL>
 <BR>[Called By]<UL><LI><a href="#[6b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[c7]"></a>Modbus_Process</STRONG> (Thumb, 160 bytes, Stack size 16 bytes, modbus.o(.text.Modbus_Process))
-<BR><BR>[Stack]<UL><LI>Max Depth = 752<LI>Call Chain = Modbus_Process &rArr; nmbs_server_poll &rArr; handle_read_registers &rArr; recv_read_registers_res &rArr; recv_res_header &rArr; recv_msg_header
+<P><STRONG><a name="[8a]"></a>MeterRTC_Read</STRONG> (Thumb, 160 bytes, Stack size 8 bytes, meter_rtc.o(.text.MeterRTC_Read))
+<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = MeterRTC_Read
 </UL>
-<BR>[Calls]<UL><LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetTick
-<LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
-<LI><a href="#[c6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_set_byte_timeout
-<LI><a href="#[c5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_set_read_timeout
-<LI><a href="#[c4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_create
+<BR>[Called By]<UL><LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DRT301M_ReadRegisters
+</UL>
+
+<P><STRONG><a name="[8c]"></a>MeterRTC_Set</STRONG> (Thumb, 56 bytes, Stack size 8 bytes, meter_rtc.o(.text.MeterRTC_Set))
+<BR><BR>[Stack]<UL><LI>Max Depth = 24<LI>Call Chain = MeterRTC_Set &rArr; update_calendar
+</UL>
+<BR>[Calls]<UL><LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_PWR_DisableBkUpAccess
+<LI><a href="#[c5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_PWR_EnableBkUpAccess
+<LI><a href="#[c6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;update_calendar
+</UL>
+<BR>[Called By]<UL><LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DRT301M_WriteRegisters
+</UL>
+
+<P><STRONG><a name="[c8]"></a>Modbus_Init</STRONG> (Thumb, 332 bytes, Stack size 24 bytes, modbus.o(.text.Modbus_Init))
+<BR><BR>[Stack]<UL><LI>Max Depth = 48<LI>Call Chain = Modbus_Init &rArr; nmbs_server_create
+</UL>
+<BR>[Calls]<UL><LI><a href="#[cb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetUIDw2
+<LI><a href="#[ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetUIDw1
+<LI><a href="#[c9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetUIDw0
+<LI><a href="#[b9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Receive_IT
+<LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetTick
+<LI><a href="#[d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_set_byte_timeout
+<LI><a href="#[cf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_set_read_timeout
+<LI><a href="#[ce]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_create
+<LI><a href="#[cd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_callbacks_create
+<LI><a href="#[cc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_platform_conf_create
+</UL>
+<BR>[Called By]<UL><LI><a href="#[6b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
+</UL>
+
+<P><STRONG><a name="[d1]"></a>Modbus_Process</STRONG> (Thumb, 160 bytes, Stack size 16 bytes, modbus.o(.text.Modbus_Process))
+<BR><BR>[Stack]<UL><LI>Max Depth = 792<LI>Call Chain = Modbus_Process &rArr; nmbs_server_poll &rArr; handle_read_registers &rArr; recv_read_registers_res &rArr; recv_res_header &rArr; recv_msg_footer &rArr; putchar &rArr; fputc &rArr; HAL_UART_Transmit
+</UL>
+<BR>[Calls]<UL><LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetTick
+<LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
+<LI><a href="#[d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_set_byte_timeout
+<LI><a href="#[cf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_set_read_timeout
+<LI><a href="#[ce]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_create
 </UL>
 <BR>[Called By]<UL><LI><a href="#[6b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
@@ -1010,78 +1078,78 @@ Global Symbols
 <BR>[Address Reference Count : 1]<UL><LI> startup_stm32u385xx.o(RESET)
 </UL>
 <P><STRONG><a name="[a]"></a>SysTick_Handler</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, stm32u3xx_it.o(.text.SysTick_Handler))
-<BR><BR>[Calls]<UL><LI><a href="#[c9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_IncTick
+<BR><BR>[Calls]<UL><LI><a href="#[d3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_IncTick
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> startup_stm32u385xx.o(RESET)
 </UL>
-<P><STRONG><a name="[ca]"></a>SystemClock_Config</STRONG> (Thumb, 162 bytes, Stack size 88 bytes, main.o(.text.SystemClock_Config))
+<P><STRONG><a name="[d4]"></a>SystemClock_Config</STRONG> (Thumb, 162 bytes, Stack size 88 bytes, main.o(.text.SystemClock_Config))
 <BR><BR>[Stack]<UL><LI>Max Depth = 152<LI>Call Chain = SystemClock_Config &rArr; HAL_RCC_OscConfig &rArr; HAL_InitTick &rArr; HAL_NVIC_SetPriority
 </UL>
-<BR>[Calls]<UL><LI><a href="#[a5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCC_ClockConfig
-<LI><a href="#[a6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCC_OscConfig
-<LI><a href="#[cd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_PWREx_ControlVoltageScaling
-<LI><a href="#[9d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_PWREx_EnableEpodBooster
-<LI><a href="#[cc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCCEx_EpodBoosterClkConfig
-<LI><a href="#[cb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_PWREx_ConfigSupply
-<LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4
+<BR>[Calls]<UL><LI><a href="#[a9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCC_ClockConfig
+<LI><a href="#[aa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCC_OscConfig
+<LI><a href="#[d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_PWREx_ControlVoltageScaling
+<LI><a href="#[a1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_PWREx_EnableEpodBooster
+<LI><a href="#[d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCCEx_EpodBoosterClkConfig
+<LI><a href="#[d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_PWREx_ConfigSupply
+<LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4
 </UL>
 <BR>[Called By]<UL><LI><a href="#[6b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[8f]"></a>SystemCoreClockUpdate</STRONG> (Thumb, 124 bytes, Stack size 0 bytes, system_stm32u3xx.o(.text.SystemCoreClockUpdate))
-<BR><BR>[Called By]<UL><LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_Init
+<P><STRONG><a name="[93]"></a>SystemCoreClockUpdate</STRONG> (Thumb, 124 bytes, Stack size 0 bytes, system_stm32u3xx.o(.text.SystemCoreClockUpdate))
+<BR><BR>[Called By]<UL><LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_Init
 </UL>
 
 <P><STRONG><a name="[6c]"></a>SystemInit</STRONG> (Thumb, 18 bytes, Stack size 0 bytes, system_stm32u3xx.o(.text.SystemInit))
 <BR>[Address Reference Count : 1]<UL><LI> startup_stm32u385xx.o(.text)
 </UL>
-<P><STRONG><a name="[b0]"></a>UART_AdvFeatureConfig</STRONG> (Thumb, 230 bytes, Stack size 0 bytes, stm32u3xx_hal_uart.o(.text.UART_AdvFeatureConfig))
-<BR><BR>[Called By]<UL><LI><a href="#[ae]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Init
+<P><STRONG><a name="[b4]"></a>UART_AdvFeatureConfig</STRONG> (Thumb, 230 bytes, Stack size 0 bytes, stm32u3xx_hal_uart.o(.text.UART_AdvFeatureConfig))
+<BR><BR>[Called By]<UL><LI><a href="#[b2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Init
 </UL>
 
-<P><STRONG><a name="[b2]"></a>UART_CheckIdleState</STRONG> (Thumb, 362 bytes, Stack size 24 bytes, stm32u3xx_hal_uart.o(.text.UART_CheckIdleState))
+<P><STRONG><a name="[b6]"></a>UART_CheckIdleState</STRONG> (Thumb, 362 bytes, Stack size 24 bytes, stm32u3xx_hal_uart.o(.text.UART_CheckIdleState))
 <BR><BR>[Stack]<UL><LI>Max Depth = 48<LI>Call Chain = UART_CheckIdleState &rArr; UART_WaitOnFlagUntilTimeout
 </UL>
-<BR>[Calls]<UL><LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetTick
-<LI><a href="#[ce]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_WaitOnFlagUntilTimeout
+<BR>[Calls]<UL><LI><a href="#[d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_WaitOnFlagUntilTimeout
+<LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetTick
 </UL>
-<BR>[Called By]<UL><LI><a href="#[ae]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Init
+<BR>[Called By]<UL><LI><a href="#[b2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Init
 </UL>
 
-<P><STRONG><a name="[b1]"></a>UART_SetConfig</STRONG> (Thumb, 438 bytes, Stack size 16 bytes, stm32u3xx_hal_uart.o(.text.UART_SetConfig))
+<P><STRONG><a name="[b5]"></a>UART_SetConfig</STRONG> (Thumb, 438 bytes, Stack size 16 bytes, stm32u3xx_hal_uart.o(.text.UART_SetConfig))
 <BR><BR>[Stack]<UL><LI>Max Depth = 56<LI>Call Chain = UART_SetConfig &rArr; __aeabi_uldivmod
 </UL>
-<BR>[Calls]<UL><LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCCEx_GetPeriphCLKFreq
-<LI><a href="#[81]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_uldivmod
+<BR>[Calls]<UL><LI><a href="#[a2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCCEx_GetPeriphCLKFreq
+<LI><a href="#[82]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_uldivmod
 </UL>
-<BR>[Called By]<UL><LI><a href="#[ae]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Init
-</UL>
-
-<P><STRONG><a name="[b6]"></a>UART_Start_Receive_IT</STRONG> (Thumb, 610 bytes, Stack size 0 bytes, stm32u3xx_hal_uart.o(.text.UART_Start_Receive_IT))
-<BR><BR>[Called By]<UL><LI><a href="#[b5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Receive_IT
+<BR>[Called By]<UL><LI><a href="#[b2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Init
 </UL>
 
-<P><STRONG><a name="[ce]"></a>UART_WaitOnFlagUntilTimeout</STRONG> (Thumb, 818 bytes, Stack size 24 bytes, stm32u3xx_hal_uart.o(.text.UART_WaitOnFlagUntilTimeout))
+<P><STRONG><a name="[ba]"></a>UART_Start_Receive_IT</STRONG> (Thumb, 610 bytes, Stack size 0 bytes, stm32u3xx_hal_uart.o(.text.UART_Start_Receive_IT))
+<BR><BR>[Called By]<UL><LI><a href="#[b9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Receive_IT
+</UL>
+
+<P><STRONG><a name="[d8]"></a>UART_WaitOnFlagUntilTimeout</STRONG> (Thumb, 818 bytes, Stack size 24 bytes, stm32u3xx_hal_uart.o(.text.UART_WaitOnFlagUntilTimeout))
 <BR><BR>[Stack]<UL><LI>Max Depth = 24<LI>Call Chain = UART_WaitOnFlagUntilTimeout
 </UL>
-<BR>[Calls]<UL><LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetTick
+<BR>[Calls]<UL><LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetTick
 </UL>
-<BR>[Called By]<UL><LI><a href="#[b2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_CheckIdleState
+<BR>[Called By]<UL><LI><a href="#[b6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_CheckIdleState
 </UL>
 
 <P><STRONG><a name="[45]"></a>USART1_IRQHandler</STRONG> (Thumb, 12 bytes, Stack size 0 bytes, stm32u3xx_it.o(.text.USART1_IRQHandler))
 <BR><BR>[Stack]<UL><LI>Max Depth = 32<LI>Call Chain = USART1_IRQHandler &rArr; HAL_UART_IRQHandler &rArr; HAL_DMA_Abort
 </UL>
-<BR>[Calls]<UL><LI><a href="#[a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_IRQHandler
+<BR>[Calls]<UL><LI><a href="#[ab]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_IRQHandler
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> startup_stm32u385xx.o(RESET)
 </UL>
-<P><STRONG><a name="[98]"></a>USB_DevInit</STRONG> (Thumb, 30 bytes, Stack size 0 bytes, stm32u3xx_ll_usb.o(.text.USB_DevInit))
-<BR><BR>[Called By]<UL><LI><a href="#[95]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_PCD_Init
+<P><STRONG><a name="[9c]"></a>USB_DevInit</STRONG> (Thumb, 30 bytes, Stack size 0 bytes, stm32u3xx_ll_usb.o(.text.USB_DevInit))
+<BR><BR>[Called By]<UL><LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_PCD_Init
 </UL>
 
-<P><STRONG><a name="[97]"></a>USB_DisableGlobalInt</STRONG> (Thumb, 18 bytes, Stack size 0 bytes, stm32u3xx_ll_usb.o(.text.USB_DisableGlobalInt))
-<BR><BR>[Called By]<UL><LI><a href="#[95]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_PCD_Init
+<P><STRONG><a name="[9b]"></a>USB_DisableGlobalInt</STRONG> (Thumb, 18 bytes, Stack size 0 bytes, stm32u3xx_ll_usb.o(.text.USB_DisableGlobalInt))
+<BR><BR>[Called By]<UL><LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_PCD_Init
 </UL>
 
 <P><STRONG><a name="[5]"></a>UsageFault_Handler</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, stm32u3xx_it.o(.text.UsageFault_Handler))
@@ -1091,25 +1159,50 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> startup_stm32u385xx.o(RESET)
 </UL>
-<P><STRONG><a name="[6b]"></a>main</STRONG> (Thumb, 30 bytes, Stack size 0 bytes, main.o(.text.main))
-<BR><BR>[Stack]<UL><LI>Max Depth = 752<LI>Call Chain = main &rArr; Modbus_Process &rArr; nmbs_server_poll &rArr; handle_read_registers &rArr; recv_read_registers_res &rArr; recv_res_header &rArr; recv_msg_header
+<P><STRONG><a name="[ef]"></a>cb_consume</STRONG> (Thumb, 38 bytes, Stack size 0 bytes, uart_ring.o(.text.cb_consume))
+<BR><BR>[Called By]<UL><LI><a href="#[6f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;read_serial
 </UL>
-<BR>[Calls]<UL><LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Modbus_Process
-<LI><a href="#[be]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Modbus_Init
-<LI><a href="#[bd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_USB_PCD_Init
-<LI><a href="#[b9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_USART1_UART_Init
-<LI><a href="#[dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_GPIO_Init
-<LI><a href="#[ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SystemClock_Config
-<LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_Init
+
+<P><STRONG><a name="[f0]"></a>cb_is_empty</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, uart_ring.o(.text.cb_is_empty))
+<BR><BR>[Called By]<UL><LI><a href="#[6f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;read_serial
+</UL>
+
+<P><STRONG><a name="[bc]"></a>cb_produce</STRONG> (Thumb, 58 bytes, Stack size 8 bytes, uart_ring.o(.text.cb_produce))
+<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = cb_produce
+</UL>
+<BR>[Called By]<UL><LI><a href="#[bb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_RxCpltCallback
+</UL>
+
+<P><STRONG><a name="[7f]"></a>fputc</STRONG> (Thumb, 32 bytes, Stack size 16 bytes, usart.o(.text.fputc))
+<BR><BR>[Stack]<UL><LI>Max Depth = 48<LI>Call Chain = fputc &rArr; HAL_UART_Transmit
+</UL>
+<BR>[Calls]<UL><LI><a href="#[bd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Transmit
+</UL>
+<BR>[Called By]<UL><LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;putchar
+</UL>
+<BR>[Address Reference Count : 1]<UL><LI> printf1.o(i.__0printf$1)
+</UL>
+<P><STRONG><a name="[6b]"></a>main</STRONG> (Thumb, 38 bytes, Stack size 0 bytes, main.o(.text.main))
+<BR><BR>[Stack]<UL><LI>Max Depth = 792<LI>Call Chain = main &rArr; Modbus_Process &rArr; nmbs_server_poll &rArr; handle_read_registers &rArr; recv_read_registers_res &rArr; recv_res_header &rArr; recv_msg_footer &rArr; putchar &rArr; fputc &rArr; HAL_UART_Transmit
+</UL>
+<BR>[Calls]<UL><LI><a href="#[d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Modbus_Process
+<LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Modbus_Init
+<LI><a href="#[be]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_LPUART1_UART_Init
+<LI><a href="#[c3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_USB_PCD_Init
+<LI><a href="#[c2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_USART1_UART_Init
+<LI><a href="#[e8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_GPIO_Init
+<LI><a href="#[d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SystemClock_Config
+<LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_Init
+<LI><a href="#[c4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MeterRTC_Init
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> entry9a.o(.ARM.Collect$$$$0000000B)
 </UL>
-<P><STRONG><a name="[c3]"></a>nmbs_callbacks_create</STRONG> (Thumb, 22 bytes, Stack size 8 bytes, nanomodbus.o(.text.nmbs_callbacks_create))
+<P><STRONG><a name="[cd]"></a>nmbs_callbacks_create</STRONG> (Thumb, 22 bytes, Stack size 8 bytes, nanomodbus.o(.text.nmbs_callbacks_create))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = nmbs_callbacks_create
 </UL>
-<BR>[Calls]<UL><LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4
+<BR>[Calls]<UL><LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4
 </UL>
-<BR>[Called By]<UL><LI><a href="#[be]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Modbus_Init
+<BR>[Called By]<UL><LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Modbus_Init
 </UL>
 
 <P><STRONG><a name="[7d]"></a>nmbs_crc_calc</STRONG> (Thumb, 324 bytes, Stack size 16 bytes, nanomodbus.o(.text.nmbs_crc_calc))
@@ -1117,178 +1210,249 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> nanomodbus.o(.text.nmbs_platform_conf_create)
 </UL>
-<P><STRONG><a name="[c2]"></a>nmbs_platform_conf_create</STRONG> (Thumb, 42 bytes, Stack size 0 bytes, nanomodbus.o(.text.nmbs_platform_conf_create))
-<BR><BR>[Called By]<UL><LI><a href="#[be]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Modbus_Init
+<P><STRONG><a name="[cc]"></a>nmbs_platform_conf_create</STRONG> (Thumb, 42 bytes, Stack size 0 bytes, nanomodbus.o(.text.nmbs_platform_conf_create))
+<BR><BR>[Called By]<UL><LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Modbus_Init
 </UL>
 
-<P><STRONG><a name="[c4]"></a>nmbs_server_create</STRONG> (Thumb, 184 bytes, Stack size 24 bytes, nanomodbus.o(.text.nmbs_server_create))
+<P><STRONG><a name="[ce]"></a>nmbs_server_create</STRONG> (Thumb, 184 bytes, Stack size 24 bytes, nanomodbus.o(.text.nmbs_server_create))
 <BR><BR>[Stack]<UL><LI>Max Depth = 24<LI>Call Chain = nmbs_server_create
 </UL>
-<BR>[Calls]<UL><LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4
+<BR>[Calls]<UL><LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4
 </UL>
-<BR>[Called By]<UL><LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Modbus_Process
-<LI><a href="#[be]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Modbus_Init
-</UL>
-
-<P><STRONG><a name="[c8]"></a>nmbs_server_poll</STRONG> (Thumb, 3404 bytes, Stack size 360 bytes, nanomodbus.o(.text.nmbs_server_poll))
-<BR><BR>[Stack]<UL><LI>Max Depth = 736<LI>Call Chain = nmbs_server_poll &rArr; handle_read_registers &rArr; recv_read_registers_res &rArr; recv_res_header &rArr; recv_msg_header
-</UL>
-<BR>[Calls]<UL><LI><a href="#[e1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;strlen
-<LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4
-<LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
-<LI><a href="#[e0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_read_device_identification_res
-<LI><a href="#[da]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_write_multiple_registers_res
-<LI><a href="#[e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_write_multiple_coils_res
-<LI><a href="#[df]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_write_single_register_res
-<LI><a href="#[e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_write_single_coil_res
-<LI><a href="#[d3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_msg
-<LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;put_res_header
-<LI><a href="#[d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_file_record
-<LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_write_file_record
-<LI><a href="#[d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_registers
-<LI><a href="#[cf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_discrete
-<LI><a href="#[d9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_write_registers
-<LI><a href="#[d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_exception_msg
-<LI><a href="#[de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_msg_header
-</UL>
-<BR>[Called By]<UL><LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Modbus_Process
+<BR>[Called By]<UL><LI><a href="#[d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Modbus_Process
+<LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Modbus_Init
 </UL>
 
-<P><STRONG><a name="[c6]"></a>nmbs_set_byte_timeout</STRONG> (Thumb, 6 bytes, Stack size 0 bytes, nanomodbus.o(.text.nmbs_set_byte_timeout))
-<BR><BR>[Called By]<UL><LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Modbus_Process
-<LI><a href="#[be]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Modbus_Init
+<P><STRONG><a name="[d2]"></a>nmbs_server_poll</STRONG> (Thumb, 3440 bytes, Stack size 376 bytes, nanomodbus.o(.text.nmbs_server_poll))
+<BR><BR>[Stack]<UL><LI>Max Depth = 776<LI>Call Chain = nmbs_server_poll &rArr; handle_read_registers &rArr; recv_read_registers_res &rArr; recv_res_header &rArr; recv_msg_footer &rArr; putchar &rArr; fputc &rArr; HAL_UART_Transmit
+</UL>
+<BR>[Calls]<UL><LI><a href="#[da]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
+<LI><a href="#[ec]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;strlen
+<LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4
+<LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
+<LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;putchar
+<LI><a href="#[eb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_read_device_identification_res
+<LI><a href="#[e5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_write_multiple_registers_res
+<LI><a href="#[ed]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_write_multiple_coils_res
+<LI><a href="#[ea]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_write_single_register_res
+<LI><a href="#[ee]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_write_single_coil_res
+<LI><a href="#[df]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_msg
+<LI><a href="#[de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;put_res_header
+<LI><a href="#[dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_exception_msg
+<LI><a href="#[e0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_file_record
+<LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_write_file_record
+<LI><a href="#[e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_registers
+<LI><a href="#[d9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_discrete
+<LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_write_registers
+<LI><a href="#[e9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_msg_header
+</UL>
+<BR>[Called By]<UL><LI><a href="#[d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Modbus_Process
 </UL>
 
-<P><STRONG><a name="[c5]"></a>nmbs_set_read_timeout</STRONG> (Thumb, 6 bytes, Stack size 0 bytes, nanomodbus.o(.text.nmbs_set_read_timeout))
-<BR><BR>[Called By]<UL><LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Modbus_Process
-<LI><a href="#[be]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Modbus_Init
+<P><STRONG><a name="[d0]"></a>nmbs_set_byte_timeout</STRONG> (Thumb, 6 bytes, Stack size 0 bytes, nanomodbus.o(.text.nmbs_set_byte_timeout))
+<BR><BR>[Called By]<UL><LI><a href="#[d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Modbus_Process
+<LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Modbus_Init
 </UL>
 
-<P><STRONG><a name="[6f]"></a>read_serial</STRONG> (Thumb, 164 bytes, Stack size 32 bytes, modbus.o(.text.read_serial))
+<P><STRONG><a name="[cf]"></a>nmbs_set_read_timeout</STRONG> (Thumb, 6 bytes, Stack size 0 bytes, nanomodbus.o(.text.nmbs_set_read_timeout))
+<BR><BR>[Called By]<UL><LI><a href="#[d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Modbus_Process
+<LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Modbus_Init
+</UL>
+
+<P><STRONG><a name="[6f]"></a>read_serial</STRONG> (Thumb, 152 bytes, Stack size 32 bytes, modbus.o(.text.read_serial))
 <BR><BR>[Stack]<UL><LI>Max Depth = 32<LI>Call Chain = read_serial
 </UL>
-<BR>[Calls]<UL><LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetTick
+<BR>[Calls]<UL><LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetTick
+<LI><a href="#[f0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;cb_is_empty
+<LI><a href="#[ef]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;cb_consume
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> modbus.o(.text.Modbus_Init)
 </UL>
-<P><STRONG><a name="[e0]"></a>recv_read_device_identification_res</STRONG> (Thumb, 568 bytes, Stack size 64 bytes, nanomodbus.o(.text.recv_read_device_identification_res))
-<BR><BR>[Stack]<UL><LI>Max Depth = 120<LI>Call Chain = recv_read_device_identification_res &rArr; recv_res_header &rArr; recv_msg_header
+<P><STRONG><a name="[eb]"></a>recv_read_device_identification_res</STRONG> (Thumb, 568 bytes, Stack size 64 bytes, nanomodbus.o(.text.recv_read_device_identification_res))
+<BR><BR>[Stack]<UL><LI>Max Depth = 152<LI>Call Chain = recv_read_device_identification_res &rArr; recv_res_header &rArr; recv_msg_footer &rArr; putchar &rArr; fputc &rArr; HAL_UART_Transmit
 </UL>
-<BR>[Calls]<UL><LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
-<LI><a href="#[e5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv
-<LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_msg_footer
-<LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_res_header
+<BR>[Calls]<UL><LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
+<LI><a href="#[f3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv
+<LI><a href="#[f1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_msg_footer
+<LI><a href="#[f2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_res_header
 </UL>
-<BR>[Called By]<UL><LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
-</UL>
-
-<P><STRONG><a name="[d5]"></a>recv_read_file_record_res</STRONG> (Thumb, 482 bytes, Stack size 32 bytes, nanomodbus.o(.text.recv_read_file_record_res))
-<BR><BR>[Stack]<UL><LI>Max Depth = 88<LI>Call Chain = recv_read_file_record_res &rArr; recv_res_header &rArr; recv_msg_header
-</UL>
-<BR>[Calls]<UL><LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
-<LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_msg_footer
-<LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_res_header
-</UL>
-<BR>[Called By]<UL><LI><a href="#[d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_file_record
+<BR>[Called By]<UL><LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
 </UL>
 
-<P><STRONG><a name="[dc]"></a>recv_write_file_record_res</STRONG> (Thumb, 542 bytes, Stack size 48 bytes, nanomodbus.o(.text.recv_write_file_record_res))
-<BR><BR>[Stack]<UL><LI>Max Depth = 104<LI>Call Chain = recv_write_file_record_res &rArr; recv_res_header &rArr; recv_msg_header
+<P><STRONG><a name="[e1]"></a>recv_read_file_record_res</STRONG> (Thumb, 482 bytes, Stack size 32 bytes, nanomodbus.o(.text.recv_read_file_record_res))
+<BR><BR>[Stack]<UL><LI>Max Depth = 120<LI>Call Chain = recv_read_file_record_res &rArr; recv_res_header &rArr; recv_msg_footer &rArr; putchar &rArr; fputc &rArr; HAL_UART_Transmit
 </UL>
-<BR>[Calls]<UL><LI><a href="#[e7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;memcmp
-<LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_msg_footer
-<LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_res_header
+<BR>[Calls]<UL><LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
+<LI><a href="#[f1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_msg_footer
+<LI><a href="#[f2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_res_header
 </UL>
-<BR>[Called By]<UL><LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_write_file_record
-</UL>
-
-<P><STRONG><a name="[e3]"></a>recv_write_multiple_coils_res</STRONG> (Thumb, 338 bytes, Stack size 32 bytes, nanomodbus.o(.text.recv_write_multiple_coils_res))
-<BR><BR>[Stack]<UL><LI>Max Depth = 88<LI>Call Chain = recv_write_multiple_coils_res &rArr; recv_res_header &rArr; recv_msg_header
-</UL>
-<BR>[Calls]<UL><LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_res_header
-</UL>
-<BR>[Called By]<UL><LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
+<BR>[Called By]<UL><LI><a href="#[e0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_file_record
 </UL>
 
-<P><STRONG><a name="[da]"></a>recv_write_multiple_registers_res</STRONG> (Thumb, 338 bytes, Stack size 32 bytes, nanomodbus.o(.text.recv_write_multiple_registers_res))
-<BR><BR>[Stack]<UL><LI>Max Depth = 88<LI>Call Chain = recv_write_multiple_registers_res &rArr; recv_res_header &rArr; recv_msg_header
+<P><STRONG><a name="[e7]"></a>recv_write_file_record_res</STRONG> (Thumb, 566 bytes, Stack size 48 bytes, nanomodbus.o(.text.recv_write_file_record_res))
+<BR><BR>[Stack]<UL><LI>Max Depth = 136<LI>Call Chain = recv_write_file_record_res &rArr; recv_res_header &rArr; recv_msg_footer &rArr; putchar &rArr; fputc &rArr; HAL_UART_Transmit
 </UL>
-<BR>[Calls]<UL><LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_res_header
+<BR>[Calls]<UL><LI><a href="#[da]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
+<LI><a href="#[f4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;memcmp
+<LI><a href="#[f1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_msg_footer
+<LI><a href="#[f2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_res_header
 </UL>
-<BR>[Called By]<UL><LI><a href="#[d9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_write_registers
-<LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
-</UL>
-
-<P><STRONG><a name="[e2]"></a>recv_write_single_coil_res</STRONG> (Thumb, 338 bytes, Stack size 32 bytes, nanomodbus.o(.text.recv_write_single_coil_res))
-<BR><BR>[Stack]<UL><LI>Max Depth = 88<LI>Call Chain = recv_write_single_coil_res &rArr; recv_res_header &rArr; recv_msg_header
-</UL>
-<BR>[Calls]<UL><LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_res_header
-</UL>
-<BR>[Called By]<UL><LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
+<BR>[Called By]<UL><LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_write_file_record
 </UL>
 
-<P><STRONG><a name="[df]"></a>recv_write_single_register_res</STRONG> (Thumb, 338 bytes, Stack size 32 bytes, nanomodbus.o(.text.recv_write_single_register_res))
-<BR><BR>[Stack]<UL><LI>Max Depth = 88<LI>Call Chain = recv_write_single_register_res &rArr; recv_res_header &rArr; recv_msg_header
+<P><STRONG><a name="[ed]"></a>recv_write_multiple_coils_res</STRONG> (Thumb, 366 bytes, Stack size 32 bytes, nanomodbus.o(.text.recv_write_multiple_coils_res))
+<BR><BR>[Stack]<UL><LI>Max Depth = 120<LI>Call Chain = recv_write_multiple_coils_res &rArr; recv_res_header &rArr; recv_msg_footer &rArr; putchar &rArr; fputc &rArr; HAL_UART_Transmit
 </UL>
-<BR>[Calls]<UL><LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_res_header
+<BR>[Calls]<UL><LI><a href="#[da]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
+<LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;putchar
+<LI><a href="#[f2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_res_header
 </UL>
-<BR>[Called By]<UL><LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
+<BR>[Called By]<UL><LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
 </UL>
 
-<P><STRONG><a name="[70]"></a>write_serial</STRONG> (Thumb, 54 bytes, Stack size 8 bytes, modbus.o(.text.write_serial))
+<P><STRONG><a name="[e5]"></a>recv_write_multiple_registers_res</STRONG> (Thumb, 366 bytes, Stack size 32 bytes, nanomodbus.o(.text.recv_write_multiple_registers_res))
+<BR><BR>[Stack]<UL><LI>Max Depth = 120<LI>Call Chain = recv_write_multiple_registers_res &rArr; recv_res_header &rArr; recv_msg_footer &rArr; putchar &rArr; fputc &rArr; HAL_UART_Transmit
+</UL>
+<BR>[Calls]<UL><LI><a href="#[da]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
+<LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;putchar
+<LI><a href="#[f2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_res_header
+</UL>
+<BR>[Called By]<UL><LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_write_registers
+<LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
+</UL>
+
+<P><STRONG><a name="[ee]"></a>recv_write_single_coil_res</STRONG> (Thumb, 366 bytes, Stack size 32 bytes, nanomodbus.o(.text.recv_write_single_coil_res))
+<BR><BR>[Stack]<UL><LI>Max Depth = 120<LI>Call Chain = recv_write_single_coil_res &rArr; recv_res_header &rArr; recv_msg_footer &rArr; putchar &rArr; fputc &rArr; HAL_UART_Transmit
+</UL>
+<BR>[Calls]<UL><LI><a href="#[da]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
+<LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;putchar
+<LI><a href="#[f2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_res_header
+</UL>
+<BR>[Called By]<UL><LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
+</UL>
+
+<P><STRONG><a name="[ea]"></a>recv_write_single_register_res</STRONG> (Thumb, 366 bytes, Stack size 32 bytes, nanomodbus.o(.text.recv_write_single_register_res))
+<BR><BR>[Stack]<UL><LI>Max Depth = 120<LI>Call Chain = recv_write_single_register_res &rArr; recv_res_header &rArr; recv_msg_footer &rArr; putchar &rArr; fputc &rArr; HAL_UART_Transmit
+</UL>
+<BR>[Calls]<UL><LI><a href="#[da]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
+<LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;putchar
+<LI><a href="#[f2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_res_header
+</UL>
+<BR>[Called By]<UL><LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
+</UL>
+
+<P><STRONG><a name="[70]"></a>write_serial</STRONG> (Thumb, 42 bytes, Stack size 8 bytes, modbus.o(.text.write_serial))
 <BR><BR>[Stack]<UL><LI>Max Depth = 40<LI>Call Chain = write_serial &rArr; HAL_UART_Transmit
 </UL>
-<BR>[Calls]<UL><LI><a href="#[b8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Transmit
+<BR>[Calls]<UL><LI><a href="#[bd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Transmit
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> modbus.o(.text.Modbus_Init)
 </UL>
-<P><STRONG><a name="[f8]"></a>__scatterload_copy</STRONG> (Thumb, 14 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_copy), UNUSED)
+<P><STRONG><a name="[f5]"></a>__0printf$1</STRONG> (Thumb, 22 bytes, Stack size 24 bytes, printf1.o(i.__0printf$1), UNUSED)
+<BR><BR>[Calls]<UL><LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_printf_core
+</UL>
 
-<P><STRONG><a name="[f9]"></a>__scatterload_null</STRONG> (Thumb, 2 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_null), UNUSED)
+<P><STRONG><a name="[109]"></a>__1printf$1</STRONG> (Thumb, 0 bytes, Stack size 24 bytes, printf1.o(i.__0printf$1), UNUSED)
 
-<P><STRONG><a name="[fa]"></a>__scatterload_zeroinit</STRONG> (Thumb, 14 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_zeroinit), UNUSED)
+<P><STRONG><a name="[da]"></a>__2printf</STRONG> (Thumb, 0 bytes, Stack size 24 bytes, printf1.o(i.__0printf$1))
+<BR><BR>[Stack]<UL><LI>Max Depth = 24<LI>Call Chain = __2printf
+</UL>
+<BR>[Called By]<UL><LI><a href="#[e7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_write_file_record_res
+<LI><a href="#[e5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_write_multiple_registers_res
+<LI><a href="#[ed]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_write_multiple_coils_res
+<LI><a href="#[ea]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_write_single_register_res
+<LI><a href="#[ee]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_write_single_coil_res
+<LI><a href="#[e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_read_registers_res
+<LI><a href="#[dc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_read_discrete_res
+<LI><a href="#[de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;put_res_header
+<LI><a href="#[dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_exception_msg
+<LI><a href="#[e0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_file_record
+<LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_write_file_record
+<LI><a href="#[e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_registers
+<LI><a href="#[d9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_discrete
+<LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_write_registers
+<LI><a href="#[f2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_res_header
+<LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
+</UL>
+
+<P><STRONG><a name="[10a]"></a>__scatterload_copy</STRONG> (Thumb, 14 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_copy), UNUSED)
+
+<P><STRONG><a name="[10b]"></a>__scatterload_null</STRONG> (Thumb, 2 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_null), UNUSED)
+
+<P><STRONG><a name="[10c]"></a>__scatterload_zeroinit</STRONG> (Thumb, 14 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_zeroinit), UNUSED)
+
+<P><STRONG><a name="[db]"></a>putchar</STRONG> (Thumb, 6 bytes, Stack size 0 bytes, putchar.o(i.putchar))
+<BR><BR>[Stack]<UL><LI>Max Depth = 48<LI>Call Chain = putchar &rArr; fputc &rArr; HAL_UART_Transmit
+</UL>
+<BR>[Calls]<UL><LI><a href="#[7f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;fputc
+</UL>
+<BR>[Called By]<UL><LI><a href="#[e5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_write_multiple_registers_res
+<LI><a href="#[ed]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_write_multiple_coils_res
+<LI><a href="#[ea]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_write_single_register_res
+<LI><a href="#[ee]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_write_single_coil_res
+<LI><a href="#[e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_read_registers_res
+<LI><a href="#[dc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_read_discrete_res
+<LI><a href="#[df]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_msg
+<LI><a href="#[dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_exception_msg
+<LI><a href="#[e0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_file_record
+<LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_write_file_record
+<LI><a href="#[e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_registers
+<LI><a href="#[d9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_discrete
+<LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_write_registers
+<LI><a href="#[f1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_msg_footer
+<LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
+</UL>
 <P>
 <H3>
 Local Symbols
 </H3>
-<P><STRONG><a name="[7a]"></a>UART_RxISR_8BIT</STRONG> (Thumb, 438 bytes, Stack size 0 bytes, stm32u3xx_hal_uart.o(.text.UART_RxISR_8BIT))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = UART_RxISR_8BIT &rArr; HAL_UART_RxCpltCallback &rArr; HAL_UART_Receive_IT
+<P><STRONG><a name="[c6]"></a>update_calendar</STRONG> (Thumb, 316 bytes, Stack size 16 bytes, meter_rtc.o(.text.update_calendar))
+<BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = update_calendar
 </UL>
-<BR>[Calls]<UL><LI><a href="#[b7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_RxCpltCallback
-<LI><a href="#[a9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UARTEx_RxEventCallback
+<BR>[Calls]<UL><LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetTick
+</UL>
+<BR>[Called By]<UL><LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MeterRTC_Set
+<LI><a href="#[c4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MeterRTC_Init
+</UL>
+
+<P><STRONG><a name="[7a]"></a>UART_RxISR_8BIT</STRONG> (Thumb, 438 bytes, Stack size 0 bytes, stm32u3xx_hal_uart.o(.text.UART_RxISR_8BIT))
+<BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = UART_RxISR_8BIT &rArr; HAL_UART_RxCpltCallback &rArr; HAL_UART_Receive_IT
+</UL>
+<BR>[Calls]<UL><LI><a href="#[ad]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UARTEx_RxEventCallback
+<LI><a href="#[bb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_RxCpltCallback
 </UL>
 <BR>[Address Reference Count : 2]<UL><LI> stm32u3xx_hal_uart.o(.text.UART_Start_Receive_IT)
 <LI> stm32u3xx_hal_uart.o(.text.UART_RxISR_8BIT_FIFOEN)
 </UL>
 <P><STRONG><a name="[7b]"></a>UART_RxISR_8BIT_FIFOEN</STRONG> (Thumb, 802 bytes, Stack size 40 bytes, stm32u3xx_hal_uart.o(.text.UART_RxISR_8BIT_FIFOEN))
-<BR><BR>[Stack]<UL><LI>Max Depth = 48<LI>Call Chain = UART_RxISR_8BIT_FIFOEN &rArr; HAL_UART_RxCpltCallback &rArr; HAL_UART_Receive_IT
+<BR><BR>[Stack]<UL><LI>Max Depth = 56<LI>Call Chain = UART_RxISR_8BIT_FIFOEN &rArr; HAL_UART_RxCpltCallback &rArr; HAL_UART_Receive_IT
 </UL>
-<BR>[Calls]<UL><LI><a href="#[b7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_RxCpltCallback
-<LI><a href="#[a9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UARTEx_RxEventCallback
-<LI><a href="#[ac]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_ErrorCallback
+<BR>[Calls]<UL><LI><a href="#[ad]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UARTEx_RxEventCallback
+<LI><a href="#[b0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_ErrorCallback
+<LI><a href="#[bb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_RxCpltCallback
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> stm32u3xx_hal_uart.o(.text.UART_Start_Receive_IT)
 </UL>
 <P><STRONG><a name="[79]"></a>UART_RxISR_16BIT</STRONG> (Thumb, 434 bytes, Stack size 0 bytes, stm32u3xx_hal_uart.o(.text.UART_RxISR_16BIT))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = UART_RxISR_16BIT &rArr; HAL_UART_RxCpltCallback &rArr; HAL_UART_Receive_IT
+<BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = UART_RxISR_16BIT &rArr; HAL_UART_RxCpltCallback &rArr; HAL_UART_Receive_IT
 </UL>
-<BR>[Calls]<UL><LI><a href="#[b7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_RxCpltCallback
-<LI><a href="#[a9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UARTEx_RxEventCallback
+<BR>[Calls]<UL><LI><a href="#[ad]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UARTEx_RxEventCallback
+<LI><a href="#[bb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_RxCpltCallback
 </UL>
 <BR>[Address Reference Count : 2]<UL><LI> stm32u3xx_hal_uart.o(.text.UART_Start_Receive_IT)
 <LI> stm32u3xx_hal_uart.o(.text.UART_RxISR_16BIT_FIFOEN)
 </UL>
 <P><STRONG><a name="[7c]"></a>UART_RxISR_16BIT_FIFOEN</STRONG> (Thumb, 798 bytes, Stack size 40 bytes, stm32u3xx_hal_uart.o(.text.UART_RxISR_16BIT_FIFOEN))
-<BR><BR>[Stack]<UL><LI>Max Depth = 48<LI>Call Chain = UART_RxISR_16BIT_FIFOEN &rArr; HAL_UART_RxCpltCallback &rArr; HAL_UART_Receive_IT
+<BR><BR>[Stack]<UL><LI>Max Depth = 56<LI>Call Chain = UART_RxISR_16BIT_FIFOEN &rArr; HAL_UART_RxCpltCallback &rArr; HAL_UART_Receive_IT
 </UL>
-<BR>[Calls]<UL><LI><a href="#[b7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_RxCpltCallback
-<LI><a href="#[a9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UARTEx_RxEventCallback
-<LI><a href="#[ac]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_ErrorCallback
+<BR>[Calls]<UL><LI><a href="#[ad]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UARTEx_RxEventCallback
+<LI><a href="#[b0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_ErrorCallback
+<LI><a href="#[bb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_RxCpltCallback
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> stm32u3xx_hal_uart.o(.text.UART_Start_Receive_IT)
 </UL>
 <P><STRONG><a name="[6e]"></a>UART_DMAAbortOnError</STRONG> (Thumb, 6 bytes, Stack size 0 bytes, stm32u3xx_hal_uart.o(.text.UART_DMAAbortOnError))
-<BR><BR>[Calls]<UL><LI><a href="#[ac]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_ErrorCallback
+<BR><BR>[Calls]<UL><LI><a href="#[b0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_ErrorCallback
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> stm32u3xx_hal_uart.o(.text.HAL_UART_IRQHandler)
 </UL>
@@ -1303,9 +1467,9 @@ Local Symbols
 <BR>[Address Reference Count : 1]<UL><LI> modbus.o(.text.Modbus_Init)
 </UL>
 <P><STRONG><a name="[73]"></a>handle_read_holding_registers</STRONG> (Thumb, 310 bytes, Stack size 20 bytes, modbus.o(.text.handle_read_holding_registers))
-<BR><BR>[Stack]<UL><LI>Max Depth = 56<LI>Call Chain = handle_read_holding_registers &rArr; DRT301M_ReadRegisters
+<BR><BR>[Stack]<UL><LI>Max Depth = 68<LI>Call Chain = handle_read_holding_registers &rArr; DRT301M_ReadRegisters &rArr; MeterRTC_Read
 </UL>
-<BR>[Calls]<UL><LI><a href="#[d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DRT301M_ReadRegisters
+<BR>[Calls]<UL><LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DRT301M_ReadRegisters
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> modbus.o(.text.Modbus_Init)
 </UL>
@@ -1328,155 +1492,187 @@ Local Symbols
 <BR>[Address Reference Count : 1]<UL><LI> modbus.o(.text.Modbus_Init)
 </UL>
 <P><STRONG><a name="[78]"></a>handle_write_multiple_registers</STRONG> (Thumb, 178 bytes, Stack size 20 bytes, modbus.o(.text.handle_write_multiple_registers))
-<BR><BR>[Stack]<UL><LI>Max Depth = 84<LI>Call Chain = handle_write_multiple_registers &rArr; DRT301M_WriteRegisters
+<BR><BR>[Stack]<UL><LI>Max Depth = 108<LI>Call Chain = handle_write_multiple_registers &rArr; DRT301M_WriteRegisters &rArr; MeterRTC_Set &rArr; update_calendar
 </UL>
-<BR>[Calls]<UL><LI><a href="#[88]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DRT301M_WriteRegisters
+<BR>[Calls]<UL><LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;DRT301M_WriteRegisters
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> modbus.o(.text.Modbus_Init)
 </UL>
 <P><STRONG><a name="[7e]"></a>flush</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, nanomodbus.o(.text.flush))
 <BR>[Address Reference Count : 1]<UL><LI> nanomodbus.o(.text.nmbs_platform_conf_create)
 </UL>
-<P><STRONG><a name="[e4]"></a>recv_res_header</STRONG> (Thumb, 244 bytes, Stack size 24 bytes, nanomodbus.o(.text.recv_res_header))
-<BR><BR>[Stack]<UL><LI>Max Depth = 56<LI>Call Chain = recv_res_header &rArr; recv_msg_header
+<P><STRONG><a name="[f2]"></a>recv_res_header</STRONG> (Thumb, 268 bytes, Stack size 24 bytes, nanomodbus.o(.text.recv_res_header))
+<BR><BR>[Stack]<UL><LI>Max Depth = 88<LI>Call Chain = recv_res_header &rArr; recv_msg_footer &rArr; putchar &rArr; fputc &rArr; HAL_UART_Transmit
 </UL>
-<BR>[Calls]<UL><LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_msg_footer
-<LI><a href="#[de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_msg_header
+<BR>[Calls]<UL><LI><a href="#[da]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
+<LI><a href="#[f1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_msg_footer
+<LI><a href="#[e9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_msg_header
 </UL>
-<BR>[Called By]<UL><LI><a href="#[e0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_read_device_identification_res
-<LI><a href="#[dc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_write_file_record_res
-<LI><a href="#[d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_read_file_record_res
-<LI><a href="#[da]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_write_multiple_registers_res
-<LI><a href="#[e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_write_multiple_coils_res
-<LI><a href="#[df]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_write_single_register_res
-<LI><a href="#[e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_write_single_coil_res
-<LI><a href="#[d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_read_registers_res
-<LI><a href="#[d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_read_discrete_res
+<BR>[Called By]<UL><LI><a href="#[eb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_read_device_identification_res
+<LI><a href="#[e7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_write_file_record_res
+<LI><a href="#[e1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_read_file_record_res
+<LI><a href="#[e5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_write_multiple_registers_res
+<LI><a href="#[ed]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_write_multiple_coils_res
+<LI><a href="#[ea]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_write_single_register_res
+<LI><a href="#[ee]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_write_single_coil_res
+<LI><a href="#[e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_read_registers_res
+<LI><a href="#[dc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_read_discrete_res
 </UL>
 
-<P><STRONG><a name="[de]"></a>recv_msg_header</STRONG> (Thumb, 584 bytes, Stack size 32 bytes, nanomodbus.o(.text.recv_msg_header))
+<P><STRONG><a name="[e9]"></a>recv_msg_header</STRONG> (Thumb, 584 bytes, Stack size 32 bytes, nanomodbus.o(.text.recv_msg_header))
 <BR><BR>[Stack]<UL><LI>Max Depth = 32<LI>Call Chain = recv_msg_header
 </UL>
-<BR>[Called By]<UL><LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_res_header
-<LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
+<BR>[Called By]<UL><LI><a href="#[f2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_res_header
+<LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
 </UL>
 
-<P><STRONG><a name="[e6]"></a>recv_msg_footer</STRONG> (Thumb, 174 bytes, Stack size 16 bytes, nanomodbus.o(.text.recv_msg_footer))
-<BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = recv_msg_footer
+<P><STRONG><a name="[f1]"></a>recv_msg_footer</STRONG> (Thumb, 182 bytes, Stack size 16 bytes, nanomodbus.o(.text.recv_msg_footer))
+<BR><BR>[Stack]<UL><LI>Max Depth = 64<LI>Call Chain = recv_msg_footer &rArr; putchar &rArr; fputc &rArr; HAL_UART_Transmit
 </UL>
-<BR>[Called By]<UL><LI><a href="#[e0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_read_device_identification_res
-<LI><a href="#[dc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_write_file_record_res
-<LI><a href="#[d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_read_file_record_res
-<LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_res_header
+<BR>[Calls]<UL><LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;putchar
+</UL>
+<BR>[Called By]<UL><LI><a href="#[eb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_read_device_identification_res
+<LI><a href="#[e7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_write_file_record_res
+<LI><a href="#[e1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_read_file_record_res
+<LI><a href="#[f2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_res_header
 </UL>
 
-<P><STRONG><a name="[e5]"></a>recv</STRONG> (Thumb, 102 bytes, Stack size 8 bytes, nanomodbus.o(.text.recv))
+<P><STRONG><a name="[f3]"></a>recv</STRONG> (Thumb, 102 bytes, Stack size 8 bytes, nanomodbus.o(.text.recv))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = recv
 </UL>
-<BR>[Called By]<UL><LI><a href="#[e0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_read_device_identification_res
+<BR>[Called By]<UL><LI><a href="#[eb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_read_device_identification_res
 </UL>
 
-<P><STRONG><a name="[d1]"></a>send_exception_msg</STRONG> (Thumb, 200 bytes, Stack size 8 bytes, nanomodbus.o(.text.send_exception_msg))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = send_exception_msg
+<P><STRONG><a name="[e4]"></a>handle_read_write_registers</STRONG> (Thumb, 1044 bytes, Stack size 36 bytes, nanomodbus.o(.text.handle_read_write_registers))
+<BR><BR>[Stack]<UL><LI>Max Depth = 156<LI>Call Chain = handle_read_write_registers &rArr; recv_write_multiple_registers_res &rArr; recv_res_header &rArr; recv_msg_footer &rArr; putchar &rArr; fputc &rArr; HAL_UART_Transmit
 </UL>
-<BR>[Called By]<UL><LI><a href="#[d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_file_record
-<LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_write_file_record
-<LI><a href="#[d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_registers
-<LI><a href="#[cf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_discrete
-<LI><a href="#[d9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_write_registers
-<LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
+<BR>[Calls]<UL><LI><a href="#[da]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
+<LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;putchar
+<LI><a href="#[e5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_write_multiple_registers_res
+<LI><a href="#[df]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_msg
+<LI><a href="#[de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;put_res_header
+<LI><a href="#[dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_exception_msg
 </UL>
-
-<P><STRONG><a name="[d9]"></a>handle_read_write_registers</STRONG> (Thumb, 1394 bytes, Stack size 36 bytes, nanomodbus.o(.text.handle_read_write_registers))
-<BR><BR>[Stack]<UL><LI>Max Depth = 124<LI>Call Chain = handle_read_write_registers &rArr; recv_write_multiple_registers_res &rArr; recv_res_header &rArr; recv_msg_header
-</UL>
-<BR>[Calls]<UL><LI><a href="#[da]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_write_multiple_registers_res
-<LI><a href="#[d3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_msg
-<LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;put_res_header
-<LI><a href="#[d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_exception_msg
-</UL>
-<BR>[Called By]<UL><LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
+<BR>[Called By]<UL><LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
 </UL>
 
-<P><STRONG><a name="[cf]"></a>handle_read_discrete</STRONG> (Thumb, 720 bytes, Stack size 288 bytes, nanomodbus.o(.text.handle_read_discrete))
-<BR><BR>[Stack]<UL><LI>Max Depth = 360<LI>Call Chain = handle_read_discrete &rArr; recv_read_discrete_res &rArr; recv_res_header &rArr; recv_msg_header
+<P><STRONG><a name="[d9]"></a>handle_read_discrete</STRONG> (Thumb, 618 bytes, Stack size 280 bytes, nanomodbus.o(.text.handle_read_discrete))
+<BR><BR>[Stack]<UL><LI>Max Depth = 392<LI>Call Chain = handle_read_discrete &rArr; recv_read_discrete_res &rArr; recv_res_header &rArr; recv_msg_footer &rArr; putchar &rArr; fputc &rArr; HAL_UART_Transmit
 </UL>
-<BR>[Calls]<UL><LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4
-<LI><a href="#[d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_read_discrete_res
-<LI><a href="#[d3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_msg
-<LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;put_res_header
-<LI><a href="#[d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_exception_msg
+<BR>[Calls]<UL><LI><a href="#[da]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
+<LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4
+<LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;putchar
+<LI><a href="#[dc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_read_discrete_res
+<LI><a href="#[df]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_msg
+<LI><a href="#[de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;put_res_header
+<LI><a href="#[dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_exception_msg
 </UL>
-<BR>[Called By]<UL><LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
-</UL>
-
-<P><STRONG><a name="[d7]"></a>handle_read_registers</STRONG> (Thumb, 800 bytes, Stack size 296 bytes, nanomodbus.o(.text.handle_read_registers))
-<BR><BR>[Stack]<UL><LI>Max Depth = 376<LI>Call Chain = handle_read_registers &rArr; recv_read_registers_res &rArr; recv_res_header &rArr; recv_msg_header
-</UL>
-<BR>[Calls]<UL><LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4
-<LI><a href="#[d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_read_registers_res
-<LI><a href="#[d3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_msg
-<LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;put_res_header
-<LI><a href="#[d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_exception_msg
-</UL>
-<BR>[Called By]<UL><LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
+<BR>[Called By]<UL><LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
 </UL>
 
-<P><STRONG><a name="[db]"></a>handle_write_file_record</STRONG> (Thumb, 1044 bytes, Stack size 36 bytes, nanomodbus.o(.text.handle_write_file_record))
-<BR><BR>[Stack]<UL><LI>Max Depth = 140<LI>Call Chain = handle_write_file_record &rArr; recv_write_file_record_res &rArr; recv_res_header &rArr; recv_msg_header
+<P><STRONG><a name="[e2]"></a>handle_read_registers</STRONG> (Thumb, 624 bytes, Stack size 288 bytes, nanomodbus.o(.text.handle_read_registers))
+<BR><BR>[Stack]<UL><LI>Max Depth = 400<LI>Call Chain = handle_read_registers &rArr; recv_read_registers_res &rArr; recv_res_header &rArr; recv_msg_footer &rArr; putchar &rArr; fputc &rArr; HAL_UART_Transmit
 </UL>
-<BR>[Calls]<UL><LI><a href="#[dc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_write_file_record_res
-<LI><a href="#[d3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_msg
-<LI><a href="#[d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_exception_msg
+<BR>[Calls]<UL><LI><a href="#[da]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
+<LI><a href="#[9e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4
+<LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;putchar
+<LI><a href="#[e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_read_registers_res
+<LI><a href="#[df]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_msg
+<LI><a href="#[de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;put_res_header
+<LI><a href="#[dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_exception_msg
 </UL>
-<BR>[Called By]<UL><LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
-</UL>
-
-<P><STRONG><a name="[d4]"></a>handle_read_file_record</STRONG> (Thumb, 1852 bytes, Stack size 36 bytes, nanomodbus.o(.text.handle_read_file_record))
-<BR><BR>[Stack]<UL><LI>Max Depth = 124<LI>Call Chain = handle_read_file_record &rArr; recv_read_file_record_res &rArr; recv_res_header &rArr; recv_msg_header
-</UL>
-<BR>[Calls]<UL><LI><a href="#[84]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr
-<LI><a href="#[d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_read_file_record_res
-<LI><a href="#[d3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_msg
-<LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;put_res_header
-<LI><a href="#[d1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_exception_msg
-</UL>
-<BR>[Called By]<UL><LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
+<BR>[Called By]<UL><LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
 </UL>
 
-<P><STRONG><a name="[d2]"></a>put_res_header</STRONG> (Thumb, 70 bytes, Stack size 0 bytes, nanomodbus.o(.text.put_res_header))
-<BR><BR>[Called By]<UL><LI><a href="#[d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_file_record
-<LI><a href="#[d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_registers
-<LI><a href="#[cf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_discrete
-<LI><a href="#[d9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_write_registers
-<LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
+<P><STRONG><a name="[e6]"></a>handle_write_file_record</STRONG> (Thumb, 1076 bytes, Stack size 36 bytes, nanomodbus.o(.text.handle_write_file_record))
+<BR><BR>[Stack]<UL><LI>Max Depth = 172<LI>Call Chain = handle_write_file_record &rArr; recv_write_file_record_res &rArr; recv_res_header &rArr; recv_msg_footer &rArr; putchar &rArr; fputc &rArr; HAL_UART_Transmit
+</UL>
+<BR>[Calls]<UL><LI><a href="#[da]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
+<LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;putchar
+<LI><a href="#[e7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_write_file_record_res
+<LI><a href="#[df]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_msg
+<LI><a href="#[dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_exception_msg
+</UL>
+<BR>[Called By]<UL><LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
 </UL>
 
-<P><STRONG><a name="[d3]"></a>send_msg</STRONG> (Thumb, 118 bytes, Stack size 8 bytes, nanomodbus.o(.text.send_msg))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = send_msg
+<P><STRONG><a name="[e0]"></a>handle_read_file_record</STRONG> (Thumb, 1856 bytes, Stack size 36 bytes, nanomodbus.o(.text.handle_read_file_record))
+<BR><BR>[Stack]<UL><LI>Max Depth = 156<LI>Call Chain = handle_read_file_record &rArr; recv_read_file_record_res &rArr; recv_res_header &rArr; recv_msg_footer &rArr; putchar &rArr; fputc &rArr; HAL_UART_Transmit
 </UL>
-<BR>[Called By]<UL><LI><a href="#[d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_file_record
-<LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_write_file_record
-<LI><a href="#[d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_registers
-<LI><a href="#[cf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_discrete
-<LI><a href="#[d9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_write_registers
-<LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
+<BR>[Calls]<UL><LI><a href="#[da]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
+<LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr
+<LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;putchar
+<LI><a href="#[e1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_read_file_record_res
+<LI><a href="#[df]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_msg
+<LI><a href="#[de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;put_res_header
+<LI><a href="#[dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_exception_msg
 </UL>
-
-<P><STRONG><a name="[d0]"></a>recv_read_discrete_res</STRONG> (Thumb, 528 bytes, Stack size 16 bytes, nanomodbus.o(.text.recv_read_discrete_res))
-<BR><BR>[Stack]<UL><LI>Max Depth = 72<LI>Call Chain = recv_read_discrete_res &rArr; recv_res_header &rArr; recv_msg_header
-</UL>
-<BR>[Calls]<UL><LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_res_header
-</UL>
-<BR>[Called By]<UL><LI><a href="#[cf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_discrete
+<BR>[Called By]<UL><LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
 </UL>
 
-<P><STRONG><a name="[d8]"></a>recv_read_registers_res</STRONG> (Thumb, 624 bytes, Stack size 24 bytes, nanomodbus.o(.text.recv_read_registers_res))
-<BR><BR>[Stack]<UL><LI>Max Depth = 80<LI>Call Chain = recv_read_registers_res &rArr; recv_res_header &rArr; recv_msg_header
+<P><STRONG><a name="[dd]"></a>send_exception_msg</STRONG> (Thumb, 228 bytes, Stack size 16 bytes, nanomodbus.o(.text.send_exception_msg))
+<BR><BR>[Stack]<UL><LI>Max Depth = 64<LI>Call Chain = send_exception_msg &rArr; putchar &rArr; fputc &rArr; HAL_UART_Transmit
 </UL>
-<BR>[Calls]<UL><LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_res_header
+<BR>[Calls]<UL><LI><a href="#[da]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
+<LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;putchar
 </UL>
-<BR>[Called By]<UL><LI><a href="#[d7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_registers
+<BR>[Called By]<UL><LI><a href="#[e0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_file_record
+<LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_write_file_record
+<LI><a href="#[e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_registers
+<LI><a href="#[d9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_discrete
+<LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_write_registers
+<LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
+</UL>
+
+<P><STRONG><a name="[de]"></a>put_res_header</STRONG> (Thumb, 108 bytes, Stack size 8 bytes, nanomodbus.o(.text.put_res_header))
+<BR><BR>[Stack]<UL><LI>Max Depth = 32<LI>Call Chain = put_res_header &rArr; __2printf
+</UL>
+<BR>[Calls]<UL><LI><a href="#[da]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
+</UL>
+<BR>[Called By]<UL><LI><a href="#[e0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_file_record
+<LI><a href="#[e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_registers
+<LI><a href="#[d9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_discrete
+<LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_write_registers
+<LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
+</UL>
+
+<P><STRONG><a name="[df]"></a>send_msg</STRONG> (Thumb, 126 bytes, Stack size 16 bytes, nanomodbus.o(.text.send_msg))
+<BR><BR>[Stack]<UL><LI>Max Depth = 64<LI>Call Chain = send_msg &rArr; putchar &rArr; fputc &rArr; HAL_UART_Transmit
+</UL>
+<BR>[Calls]<UL><LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;putchar
+</UL>
+<BR>[Called By]<UL><LI><a href="#[e0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_file_record
+<LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_write_file_record
+<LI><a href="#[e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_registers
+<LI><a href="#[d9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_discrete
+<LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_write_registers
+<LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nmbs_server_poll
+</UL>
+
+<P><STRONG><a name="[dc]"></a>recv_read_discrete_res</STRONG> (Thumb, 480 bytes, Stack size 24 bytes, nanomodbus.o(.text.recv_read_discrete_res))
+<BR><BR>[Stack]<UL><LI>Max Depth = 112<LI>Call Chain = recv_read_discrete_res &rArr; recv_res_header &rArr; recv_msg_footer &rArr; putchar &rArr; fputc &rArr; HAL_UART_Transmit
+</UL>
+<BR>[Calls]<UL><LI><a href="#[da]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
+<LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;putchar
+<LI><a href="#[f2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_res_header
+</UL>
+<BR>[Called By]<UL><LI><a href="#[d9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_discrete
+</UL>
+
+<P><STRONG><a name="[e3]"></a>recv_read_registers_res</STRONG> (Thumb, 504 bytes, Stack size 24 bytes, nanomodbus.o(.text.recv_read_registers_res))
+<BR><BR>[Stack]<UL><LI>Max Depth = 112<LI>Call Chain = recv_read_registers_res &rArr; recv_res_header &rArr; recv_msg_footer &rArr; putchar &rArr; fputc &rArr; HAL_UART_Transmit
+</UL>
+<BR>[Calls]<UL><LI><a href="#[da]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
+<LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;putchar
+<LI><a href="#[f2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;recv_res_header
+</UL>
+<BR>[Called By]<UL><LI><a href="#[e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_read_registers
+</UL>
+
+<P><STRONG><a name="[f6]"></a>_printf_core</STRONG> (Thumb, 336 bytes, Stack size 88 bytes, printf1.o(i._printf_core), UNUSED)
+<BR><BR>[Calls]<UL><LI><a href="#[f7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_uidivmod
+</UL>
+<BR>[Called By]<UL><LI><a href="#[f5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__0printf$1
 </UL>
 <P>
 <H3>

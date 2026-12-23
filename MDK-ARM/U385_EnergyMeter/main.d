@@ -26,4 +26,5 @@ u385_energymeter/main.o: ..\Core\Src\main.c ..\Core\Inc\main.h \
   ..\Drivers\STM32U3xx_HAL_Driver\Inc\stm32u3xx_hal_uart.h \
   ..\Drivers\STM32U3xx_HAL_Driver\Inc\stm32u3xx_hal_uart_ex.h \
   ..\Core\Inc\usart.h ..\Core\Inc\usb.h ..\Core\Inc\gpio.h \
-  ..\modbus\modbus.h ..\modbus\uart_ring.h ..\modbus\nanomodbus.h
+  ..\modbus\modbus.h ..\Core\Inc\meter_config.h ..\modbus\uart_ring.h \
+  ..\modbus\nanomodbus.h ..\Core\Inc\meter_rtc.h

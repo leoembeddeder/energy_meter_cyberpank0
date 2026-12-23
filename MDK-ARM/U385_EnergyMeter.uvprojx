@@ -340,7 +340,7 @@
               <MiscControls></MiscControls>
               <Define>USE_HAL_DRIVER,STM32U385xx</Define>
               <Undefine></Undefine>
-              <IncludePath>../Core/Inc;../Drivers/STM32U3xx_HAL_Driver/Inc;../Drivers/STM32U3xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32U3xx/Include;../Drivers/CMSIS/Include;..\modbus</IncludePath>
+              <IncludePath>../Core/Inc;../Drivers/STM32U3xx_HAL_Driver/Inc;../Drivers/STM32U3xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32U3xx/Include;../Drivers/CMSIS/Include;../modbus</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -395,14 +395,14 @@
           <GroupName>Application/User/Core</GroupName>
           <Files>
             <File>
-              <FileName>main.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../Core/Src/main.c</FilePath>
-            </File>
-            <File>
               <FileName>meter_rtc.c</FileName>
               <FileType>1</FileType>
               <FilePath>../Core/Src/meter_rtc.c</FilePath>
+            </File>
+            <File>
+              <FileName>main.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Core/Src/main.c</FilePath>
             </File>
             <File>
               <FileName>gpio.c</FileName>
@@ -440,6 +440,26 @@
               <FilePath>../Drivers/STM32U3xx_HAL_Driver/Src/stm32u3xx_hal_cortex.c</FilePath>
             </File>
             <File>
+              <FileName>stm32u3xx_hal_uart.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Drivers/STM32U3xx_HAL_Driver/Src/stm32u3xx_hal_uart.c</FilePath>
+            </File>
+            <File>
+              <FileName>stm32u3xx_hal_uart_ex.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Drivers/STM32U3xx_HAL_Driver/Src/stm32u3xx_hal_uart_ex.c</FilePath>
+            </File>
+            <File>
+              <FileName>stm32u3xx_hal_dma.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Drivers/STM32U3xx_HAL_Driver/Src/stm32u3xx_hal_dma.c</FilePath>
+            </File>
+            <File>
+              <FileName>stm32u3xx_hal_dma_ex.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Drivers/STM32U3xx_HAL_Driver/Src/stm32u3xx_hal_dma_ex.c</FilePath>
+            </File>
+            <File>
               <FileName>stm32u3xx_hal.c</FileName>
               <FileType>1</FileType>
               <FilePath>../Drivers/STM32U3xx_HAL_Driver/Src/stm32u3xx_hal.c</FilePath>
@@ -468,16 +488,6 @@
               <FileName>stm32u3xx_hal_gpio.c</FileName>
               <FileType>1</FileType>
               <FilePath>../Drivers/STM32U3xx_HAL_Driver/Src/stm32u3xx_hal_gpio.c</FilePath>
-            </File>
-            <File>
-              <FileName>stm32u3xx_hal_dma.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../Drivers/STM32U3xx_HAL_Driver/Src/stm32u3xx_hal_dma.c</FilePath>
-            </File>
-            <File>
-              <FileName>stm32u3xx_hal_dma_ex.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../Drivers/STM32U3xx_HAL_Driver/Src/stm32u3xx_hal_dma_ex.c</FilePath>
             </File>
             <File>
               <FileName>stm32u3xx_hal_exti.c</FileName>
@@ -513,16 +523,6 @@
               <FileName>stm32u3xx_hal_tim_ex.c</FileName>
               <FileType>1</FileType>
               <FilePath>../Drivers/STM32U3xx_HAL_Driver/Src/stm32u3xx_hal_tim_ex.c</FilePath>
-            </File>
-            <File>
-              <FileName>stm32u3xx_hal_uart.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../Drivers/STM32U3xx_HAL_Driver/Src/stm32u3xx_hal_uart.c</FilePath>
-            </File>
-            <File>
-              <FileName>stm32u3xx_hal_uart_ex.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>../Drivers/STM32U3xx_HAL_Driver/Src/stm32u3xx_hal_uart_ex.c</FilePath>
             </File>
             <File>
               <FileName>stm32u3xx_hal_pcd.c</FileName>
