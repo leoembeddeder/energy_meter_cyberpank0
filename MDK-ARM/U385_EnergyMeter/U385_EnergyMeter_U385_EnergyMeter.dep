@@ -2,7 +2,7 @@ Dependencies for Project 'U385_EnergyMeter', Target 'U385_EnergyMeter': (DO NOT 
 CompilerVersion: 6240000::V6.24::ARMCLANG
 F (startup_stm32u385xx.s)(0x6B2B9F3B)(--target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -masm=auto  -Wa,armasm,--diag_suppress=A1950W -c-gdwarf-4 -Wa,armasm,--pd,"__MICROLIB SETA 1"-I./RTE/_U385_EnergyMeter-ID:/Keil_v5/Packs/ARM/CMSIS/6.3.0/CMSIS/Core/Include-Wa,armasm,--pd,"__UVISION_VERSION SETA 543" -Wa,armasm,--pd,"STM32u385xx SETA 1" -Wa,armasm,--pd,"_RTE_ SETA 1"-o u385_energymeter/startup_stm32u385xx.o)
 F (../Core/Src/meter_rtc.c)(0x6B2B9EAF)(-xc -std=c11 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O3 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Core/Inc -I ../Drivers/STM32U3xx_HAL_Driver/Inc -I ../Drivers/STM32U3xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32U3xx/Include -I ../Drivers/CMSIS/Include -I ../modbus-I./RTE/_U385_EnergyMeter-ID:/Keil_v5/Packs/ARM/CMSIS/6.3.0/CMSIS/Core/Include-D__UVISION_VERSION="543" -DSTM32u385xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32U385xx-o u385_energymeter/meter_rtc.o -MMD)
-I (..\Core\Inc\meter_config.h)(0x6B2B9EAF)
+I (..\Core\Inc\meter_config.h)(0x6B2BAC00)
 I (..\Core\Inc\meter_rtc.h)(0x6B2B9EAF)
 I (..\Core\Inc\main.h)(0x6B2B9EAF)
 I (..\Drivers\STM32U3xx_HAL_Driver\Inc\stm32u3xx_hal.h)(0x6B1E16AA)
@@ -63,7 +63,7 @@ I (..\Core\Inc\usart.h)(0x6B2B9F39)
 I (..\Core\Inc\usb.h)(0x6B2B9EAF)
 I (..\Core\Inc\gpio.h)(0x6B2B9EAF)
 I (..\modbus\modbus.h)(0x6B2BA22D)
-I (..\Core\Inc\meter_config.h)(0x6B2B9EAF)
+I (..\Core\Inc\meter_config.h)(0x6B2BAC00)
 I (..\modbus\uart_ring.h)(0x6B2B9EB0)
 I (..\modbus\nanomodbus.h)(0x6B2B9EB0)
 I (..\Core\Inc\meter_rtc.h)(0x6B2B9EAF)
@@ -805,9 +805,9 @@ I (..\Drivers\STM32U3xx_HAL_Driver\Inc\stm32u3xx_hal_pwr.h)(0x6B1E16AA)
 I (..\Drivers\STM32U3xx_HAL_Driver\Inc\stm32u3xx_hal_pwr_ex.h)(0x6B1E16AA)
 I (..\Drivers\STM32U3xx_HAL_Driver\Inc\stm32u3xx_hal_uart.h)(0x6B1E16AA)
 I (..\Drivers\STM32U3xx_HAL_Driver\Inc\stm32u3xx_hal_uart_ex.h)(0x6B1E16AA)
-F (..\modbus\modbus.c)(0x6B2BA512)(-xc -std=c11 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O3 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Core/Inc -I ../Drivers/STM32U3xx_HAL_Driver/Inc -I ../Drivers/STM32U3xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32U3xx/Include -I ../Drivers/CMSIS/Include -I ../modbus-I./RTE/_U385_EnergyMeter-ID:/Keil_v5/Packs/ARM/CMSIS/6.3.0/CMSIS/Core/Include-D__UVISION_VERSION="543" -DSTM32u385xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32U385xx-o u385_energymeter/modbus.o -MMD)
+F (..\modbus\modbus.c)(0x6B2BB1B8)(-xc -std=c11 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O3 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Core/Inc -I ../Drivers/STM32U3xx_HAL_Driver/Inc -I ../Drivers/STM32U3xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32U3xx/Include -I ../Drivers/CMSIS/Include -I ../modbus-I./RTE/_U385_EnergyMeter-ID:/Keil_v5/Packs/ARM/CMSIS/6.3.0/CMSIS/Core/Include-D__UVISION_VERSION="543" -DSTM32u385xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32U385xx-o u385_energymeter/modbus.o -MMD)
 I (..\modbus\modbus.h)(0x6B2BA22D)
-I (..\Core\Inc\meter_config.h)(0x6B2B9EAF)
+I (..\Core\Inc\meter_config.h)(0x6B2BAC00)
 I (..\modbus\uart_ring.h)(0x6B2B9EB0)
 I (..\modbus\nanomodbus.h)(0x6B2B9EB0)
 I (..\modbus\drt301m.h)(0x6B2B9EB0)
@@ -840,12 +840,12 @@ I (..\Drivers\STM32U3xx_HAL_Driver\Inc\stm32u3xx_hal_pwr_ex.h)(0x6B1E16AA)
 I (..\Drivers\STM32U3xx_HAL_Driver\Inc\stm32u3xx_hal_uart.h)(0x6B1E16AA)
 I (..\Drivers\STM32U3xx_HAL_Driver\Inc\stm32u3xx_hal_uart_ex.h)(0x6B1E16AA)
 F (..\modbus\drt301m.c)(0x6B2B9EB0)(-xc -std=c11 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O3 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Core/Inc -I ../Drivers/STM32U3xx_HAL_Driver/Inc -I ../Drivers/STM32U3xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32U3xx/Include -I ../Drivers/CMSIS/Include -I ../modbus-I./RTE/_U385_EnergyMeter-ID:/Keil_v5/Packs/ARM/CMSIS/6.3.0/CMSIS/Core/Include-D__UVISION_VERSION="543" -DSTM32u385xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32U385xx-o u385_energymeter/drt301m.o -MMD)
-I (..\Core\Inc\meter_config.h)(0x6B2B9EAF)
+I (..\Core\Inc\meter_config.h)(0x6B2BAC00)
 I (..\modbus\drt301m.h)(0x6B2B9EB0)
 I (..\modbus\nanomodbus.h)(0x6B2B9EB0)
 I (..\Core\Inc\meter_rtc.h)(0x6B2B9EAF)
 F (..\modbus\sdm120.c)(0x6B2B9EB0)(-xc -std=c11 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O3 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Core/Inc -I ../Drivers/STM32U3xx_HAL_Driver/Inc -I ../Drivers/STM32U3xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32U3xx/Include -I ../Drivers/CMSIS/Include -I ../modbus-I./RTE/_U385_EnergyMeter-ID:/Keil_v5/Packs/ARM/CMSIS/6.3.0/CMSIS/Core/Include-D__UVISION_VERSION="543" -DSTM32u385xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32U385xx-o u385_energymeter/sdm120.o -MMD)
-I (..\Core\Inc\meter_config.h)(0x6B2B9EAF)
+I (..\Core\Inc\meter_config.h)(0x6B2BAC00)
 I (..\modbus\sdm120.h)(0x6B2B9EB0)
 I (..\modbus\nanomodbus.h)(0x6B2B9EB0)
 F (..\modbus\nanomodbus.c)(0x6B2BA0B1)(-xc -std=c11 --target=arm-arm-none-eabi -mcpu=cortex-m33 -mfpu=fpv5-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__MICROLIB -gdwarf-4 -O3 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Core/Inc -I ../Drivers/STM32U3xx_HAL_Driver/Inc -I ../Drivers/STM32U3xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32U3xx/Include -I ../Drivers/CMSIS/Include -I ../modbus-I./RTE/_U385_EnergyMeter-ID:/Keil_v5/Packs/ARM/CMSIS/6.3.0/CMSIS/Core/Include-D__UVISION_VERSION="543" -DSTM32u385xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32U385xx-o u385_energymeter/nanomodbus.o -MMD)

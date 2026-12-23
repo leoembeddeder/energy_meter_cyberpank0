@@ -54,6 +54,42 @@ static uint32_t last_uptime_ms = 0;
 static uint16_t last_reset_cause = 2;
 #endif
 
+// 16 LED output coils
+static uint8_t LED1 = 0;
+static uint8_t LED2 = 0;
+static uint8_t LED3 = 0;
+static uint8_t LED4 = 0;
+static uint8_t LED5 = 0;
+static uint8_t LED6 = 0;
+static uint8_t LED7 = 0;
+static uint8_t LED8 = 0;
+static uint8_t LED9 = 0;
+static uint8_t LED10 = 0;
+static uint8_t LED11 = 0;
+static uint8_t LED12 = 0;
+static uint8_t LED13 = 0;
+static uint8_t LED14 = 0;
+static uint8_t LED15 = 0;
+static uint8_t LED16 = 0;
+
+// 16 Button input coils
+static uint8_t BTN1 = 0;
+static uint8_t BTN2 = 0;
+static uint8_t BTN3 = 0;
+static uint8_t BTN4 = 0;
+static uint8_t BTN5 = 0;
+static uint8_t BTN6 = 0;
+static uint8_t BTN7 = 0;
+static uint8_t BTN8 = 0;
+static uint8_t BTN9 = 0;
+static uint8_t BTN10 = 0;
+static uint8_t BTN11 = 0;
+static uint8_t BTN12 = 0;
+static uint8_t BTN13 = 0;
+static uint8_t BTN14 = 0;
+static uint8_t BTN15 = 0;
+static uint8_t BTN16 = 0;
+
 //---------------------------------------------------------------------------
 int32_t read_serial(uint8_t* buf, uint16_t count, int32_t byte_timeout_ms, void* arg);
 int32_t write_serial(const uint8_t* buf, uint16_t count, int32_t byte_timeout_ms, void* arg);
